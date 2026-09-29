@@ -1,0 +1,2 @@
+numpy>=1.22
+opencv-python>=4.8   # on the Jetson, use the OpenCV that comes with JetPack instead (see embedded_sg6/jetson_setup.md)
