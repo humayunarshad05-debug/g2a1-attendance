@@ -1,0 +1,7 @@
+status,student_id,score,metric,threshold,reason,inference_version,sample,truth,latency_ms
+KNOWN,S001,0.95,cosine,0.363,accepted,1.0.0,easy_1,S001,0.016099977074190974
+KNOWN,S002,0.95,cosine,0.363,accepted,1.0.0,easy_2,S002,0.010099989594891667
+KNOWN,S001,0.5000000000000001,cosine,0.363,accepted,1.0.0,hard_known,S001,0.005700014298781753
+KNOWN,S002,0.9,cosine,0.363,accepted,1.0.0,wrong_identity,S001,0.004599976819008589
+UNKNOWN,,0.0,cosine,0.363,below_operating_point,1.0.0,easy_unknown,UNKNOWN,0.0048000074457377195
+KNOWN,S001,0.4,cosine,0.363,accepted,1.0.0,near_unknown,UNKNOWN,0.0044000043999403715

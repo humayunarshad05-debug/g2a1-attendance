@@ -1,0 +1,55 @@
+$ python -m unittest discover -s tests -v
+test_bad_vectors (test_core.RecognitionTests.test_bad_vectors) ... ok
+test_enrollment_failures (test_core.RecognitionTests.test_enrollment_failures) ... ok
+test_known_unknown_and_boundary (test_core.RecognitionTests.test_known_unknown_and_boundary) ... ok
+test_l2_equivalence (test_core.RecognitionTests.test_l2_equivalence) ... ok
+test_metric_denominators (test_core.RecognitionTests.test_metric_denominators) ... ok
+test_model_alignment_mismatch (test_core.RecognitionTests.test_model_alignment_mismatch) ... ok
+test_accepted_crop (test_service.ServiceTests.test_accepted_crop) ... ok
+test_invalid_packet (test_service.ServiceTests.test_invalid_packet) ... ok
+test_quality_rejected_without_model (test_service.ServiceTests.test_quality_rejected_without_model) ... ok
+test_wrong_alignment (test_service.ServiceTests.test_wrong_alignment) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.211s
+
+OK
+
+exit=0
+
+$ python scripts/generate_placeholders.py
+data\placeholders
+
+exit=0
+
+$ python scripts/enroll.py --input data/placeholders/enroll --aligned --gallery galleries/placeholder.json
+Enrolled 2 identities from 2 samples into galleries/placeholder.json
+
+exit=0
+
+$ python scripts/infer.py --gallery galleries/placeholder.json --input data/placeholders/sg2.jsonl --output results/sface_placeholder/inference.jsonl
+
+exit=0
+
+$ python scripts/experiment.py --configs configs/sface_cosine.json configs/sface_strict.json configs/sface_l2.json --galleries galleries/placeholder.json galleries/placeholder.json galleries/placeholder.json --manifest data/placeholders/manifest.csv --split test --evidence placeholder --output results/sface_placeholder/experiment
+| configuration | accuracy | far | frr | unknown_rejection_rate | wrong_identity_count | mean_latency_ms |
+| --- | --- | --- | --- | --- | --- | --- |
+| 00_sface_cosine | 0.6666666666666666 | 1.0 | 0.0 | 0.0 | 0 | 14.585700002498925 |
+| 01_sface_strict | 0.6666666666666666 | 1.0 | 0.0 | 0.0 | 0 | 13.23873334331438 |
+| 02_sface_l2 | 0.6666666666666666 | 1.0 | 0.0 | 0.0 | 0 | 11.241666662196318 |
+
+exit=0
+
+$ python scripts/demo.py --gallery galleries/placeholder.json --source data/placeholders/test/S001 --aligned --output results/sface_placeholder/demo
+Processed 1 frames and 1 faces; output: results\sface_placeholder\demo
+
+exit=0
+
+$ python scripts/demo.py --gallery galleries/placeholder.json --source data/placeholders/test/S001 --output results/sface_placeholder/detector_smoke
+Processed 1 frames and 0 faces; output: results\sface_placeholder\detector_smoke
+
+exit=0
+
+Additional checks: placeholder_demo.py completed with exit=0.
+Generated four-frame MJPEG video decoded and processed with --aligned.
+Processed 4 frames and 4 faces; output: results\sface_placeholder\video_smoke

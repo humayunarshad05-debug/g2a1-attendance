@@ -1,0 +1,16 @@
+[
+  {
+    "status": "KNOWN",
+    "student_id": "S002",
+    "score": 0.7906447968642859,
+    "metric": "cosine",
+    "threshold": 0.363,
+    "reason": "accepted",
+    "inference_version": "1.0.0",
+    "sample": "test/UNKNOWN/placeholder.png",
+    "truth": "UNKNOWN",
+    "condition": "GEOMETRIC_PLACEHOLDER",
+    "latency_ms": 15.225700015434995,
+    "sha256": "82f98e4fd6da9d370632c832110a7c6661b0efdd177c18ec9b66b07afc3454e6"
+  }
+]
