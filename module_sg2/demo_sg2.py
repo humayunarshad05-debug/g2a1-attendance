@@ -1,120 +1,140 @@
-"""
-demo_sg2.py  -  VISUAL demo of SG-2 for the lab (Quality + Alignment).
 
-Run (from repo root):
-    python interfaces/make_mock_data.py     # only needed once
-    python module_sg2/demo_sg2.py
-
-Creates module_sg2/demo_output/sg2_demo.png showing:
-  PART A - one mock classroom frame: every face SG-1 found, and SG-2's decision
-           (ACCEPTED, or REJECTED + reason) with its measurements.
-  PART B - alignment: a TILTED face goes in, a STRAIGHT 112x112 face comes out.
-"""
+import argparse
 import json
 import os
-import sys
 
 import cv2
 import numpy as np
 
+from mock_sg1 import MockSG1
+from sg2_quality_align import FaceQualityAligner, to_json
+
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
-sys.path.insert(0, HERE)
-from quality_align import FaceQualityAligner  # noqa: E402
-
-MOCK = os.path.join(ROOT, "interfaces", "mock")
-OUT = os.path.join(HERE, "demo_output")
-CELL = 160
-FONT = cv2.FONT_HERSHEY_SIMPLEX
+OUT_DIR = os.path.join(HERE, "results", "demo")
 
 
-def crop(img, box, size=CELL):
-    x, y, w, h = [int(v) for v in box]
-    x0, y0 = max(0, x), max(0, y)
-    x1, y1 = min(img.shape[1], x + w), min(img.shape[0], y + h)
-    return cv2.resize(img[y0:y1, x0:x1], (size, size), interpolation=cv2.INTER_NEAREST)
+def rotate_image(img, deg):
+    """Rotate the whole image around its centre WITHOUT cutting corners (canvas grows)."""
+    if abs(deg) < 1e-3:
+        return img
+    h, w = img.shape[:2]
+    M = cv2.getRotationMatrix2D((w / 2, h / 2), deg, 1.0)
+    cos, sin = abs(M[0, 0]), abs(M[0, 1])
+    nw, nh = int(h * sin + w * cos), int(h * cos + w * sin)
+    M[0, 2] += nw / 2 - w / 2
+    M[1, 2] += nh / 2 - h / 2
+    return cv2.warpAffine(img, M, (nw, nh), borderMode=cv2.BORDER_CONSTANT)
 
 
-def label(img, lines, color=(0, 0, 0), start=18, size=0.45):
-    for i, t in enumerate(lines):
-        cv2.putText(img, t, (6, start + 18 * i), FONT, size, color, 1, cv2.LINE_AA)
+def draw(frame, results, sg2):
+    vis = frame.copy()
+    tiles = []
+    for r in results:
+        if r["bbox"] is None:
+            continue
+        x, y, w, h = [int(v) for v in r["bbox"]]
+        col = (0, 200, 0) if r["accepted"] else (0, 0, 255)
+        cv2.rectangle(vis, (x, y), (x + w, y + h), col, 2)
+        q = r["quality"]
+        label = "OK" if r["accepted"] else ",".join(r["reject_reasons"])
+        roll = q.get("roll_deg")
+        label2 = f"blur {q['blur']:.0f} roll {roll if roll is not None else '-'}"
+        cv2.putText(vis, label, (x, max(12, y - 18)), cv2.FONT_HERSHEY_SIMPLEX, 0.45, col, 1)
+        cv2.putText(vis, label2, (x, max(24, y - 4)), cv2.FONT_HERSHEY_SIMPLEX, 0.4, col, 1)
+        lms = r["alignment"].get("landmarks")
+        for p in lms or []:
+            cv2.circle(vis, (int(p[0]), int(p[1])), 2, (255, 200, 0), -1)
+        face = r["normalized_face"]
+        if face is None:  # rejected: show a grey tile with the reason
+            face = np.full((sg2.cfg["output_size"],) * 2 + (3,), 60, np.uint8)
+        tile = cv2.copyMakeBorder(face, 3, 3, 3, 3, cv2.BORDER_CONSTANT, value=col)
+        tiles.append(tile)
+    if tiles:
+        strip = np.hstack(tiles[:12])
+        if strip.shape[1] > vis.shape[1]:
+            s = vis.shape[1] / strip.shape[1]
+            strip = cv2.resize(strip, None, fx=s, fy=s)
+        pad = np.zeros((strip.shape[0], vis.shape[1], 3), np.uint8)
+        pad[:, :strip.shape[1]] = strip
+        vis = np.vstack([vis, pad])
+    return vis
 
 
 def main():
-    if not os.path.exists(os.path.join(MOCK, "sg1_output.json")):
-        raise SystemExit("Run first:  python interfaces/make_mock_data.py")
-    os.makedirs(OUT, exist_ok=True)
-    q = FaceQualityAligner()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--image")
+    ap.add_argument("--video")
+    ap.add_argument("--camera", type=int)
+    ap.add_argument("--config", default=os.path.join(HERE, "configs", "selected.json"))
+    ap.add_argument("--rotate", type=float, default=0.0, help="rotate input by this many degrees")
+    ap.add_argument("--no-sg1-landmarks", action="store_true",
+                    help="give SG2 only boxes (SG2 must find eyes itself)")
+    ap.add_argument("--save-json", action="store_true")
+    ap.add_argument("--no-window", action="store_true", help="for Jetson over SSH / no screen")
+    a = ap.parse_args()
 
-    # ---------------- PART A: decisions on one frame ----------------
-    fid = 12
-    frame = cv2.imread(os.path.join(MOCK, "frames", f"frame_{fid:03d}.png"))
-    faces = json.load(open(os.path.join(MOCK, "sg1_output.json")))[fid]["faces"]
-    rows = []
-    print(f"PART A - frame {fid}: {len(faces)} faces from SG-1\n")
-    for face in faces:
-        res = q.process(frame, face)
-        d = res["quality_details"]
-        left = crop(frame, face["box"])
-        right = (cv2.resize(res["aligned_face"], (CELL, CELL)) if res["accepted"]
-                 else np.full((CELL, CELL, 3), 235, np.uint8))
-        if not res["accepted"]:
-            cv2.line(right, (20, 20), (CELL - 20, CELL - 20), (0, 0, 200), 3)
-            cv2.line(right, (CELL - 20, 20), (20, CELL - 20), (0, 0, 200), 3)
-        info = np.full((CELL, 330, 3), 255, np.uint8)
-        ok = res["accepted"]
-        label(info, ["ACCEPTED" if ok else f"REJECTED: {res['reject_reason']}"],
-              (0, 140, 0) if ok else (0, 0, 200), size=0.6, start=24)
-        label(info, [f"face width : {d['face_width']:.0f} px   (min 40)",
-                     f"blur       : {d['blur']:.0f}   (min 100)",
-                     f"brightness : {d['brightness']:.0f}   (40-220)",
-                     f"yaw ratio  : {d['yaw_ratio']}   (max 0.35)",
-                     f"quality    : {res['quality_score']}"], start=56)
-        rows.append(np.hstack([left, np.full((CELL, 8, 3), 255, np.uint8), right, info]))
-        print(f"  face {face['face_id']}: {'ACCEPTED' if ok else 'REJECTED (' + res['reject_reason'] + ')'}"
-              f"  width={d['face_width']:.0f}  blur={d['blur']:.0f}  bright={d['brightness']:.0f}"
-              f"  quality={res['quality_score']}")
-    header = np.full((40, rows[0].shape[1], 3), 255, np.uint8)
-    label(header, ["PART A: SG-1 face crop  |  SG-2 aligned output  |  decision"], size=0.6, start=26)
-    part_a = np.vstack([header] + [np.vstack([r, np.full((6, r.shape[1], 3), 255, np.uint8)]) for r in rows])
+    os.makedirs(OUT_DIR, exist_ok=True)
+    sg1 = MockSG1(give_landmarks=not a.no_sg1_landmarks)
+    cfg = a.config if os.path.exists(a.config) else None
+    sg2 = FaceQualityAligner(cfg)
+    sg2.cfg["keep_rejected_faces"] = True  # demo only: show rejected crops too
 
-    # ---------------- PART B: alignment straightens a tilted face ----------------
-    e = json.load(open(os.path.join(MOCK, "enrollment", "enrollment.json")))[0]
-    img = cv2.imread(os.path.join(MOCK, e["image"]))
-    h, w = img.shape[:2]
-    M = cv2.getRotationMatrix2D((w / 2, h / 2), 25, 1.0)            # tilt the head by 25 degrees
-    tilted = cv2.warpAffine(img, M, (w, h), borderValue=(185, 185, 185))
-    lms = np.hstack([np.array(e["landmarks"], np.float32), np.ones((5, 1), np.float32)]) @ M.T
-    tilted_show = tilted.copy()
-    for (x, y) in lms:
-        cv2.circle(tilted_show, (int(x), int(y)), 4, (0, 200, 0), -1)
-    res = q.process(tilted, {"face_id": 0, "box": [30, 30, 160, 160], "landmarks": lms.tolist()})
-    aligned = res["aligned_face"]
-    ali_show = cv2.resize(aligned, (CELL, CELL))
-    s = CELL / 112.0
-    from quality_align import ARCFACE_TEMPLATE
-    for (x, y) in ARCFACE_TEMPLATE:
-        cv2.circle(ali_show, (int(x * s), int(y * s)), 4, (0, 200, 0), -1)
-    left = cv2.resize(tilted_show, (CELL, CELL))
-    arrow = np.full((CELL, 90, 3), 255, np.uint8)
-    cv2.arrowedLine(arrow, (10, CELL // 2), (80, CELL // 2), (0, 0, 0), 3, tipLength=0.3)
-    note = np.full((CELL, part_a.shape[1] - 2 * CELL - 90, 3), 255, np.uint8)
-    label(note, ["IN: head tilted 25 deg",
-                 "green dots = 5 landmarks",
-                 "(eyes, nose, mouth)",
-                 "",
-                 "OUT: rotated + scaled",
-                 "to fixed positions,",
-                 "112x112, eyes level"], start=24, size=0.5)
-    header_b = np.full((40, part_a.shape[1], 3), 255, np.uint8)
-    label(header_b, ["PART B: alignment (tilted in -> straight out)"], size=0.6, start=26)
-    part_b = np.vstack([header_b, np.hstack([left, arrow, ali_show, note])])
+    if a.image:
+        frame = rotate_image(cv2.imread(a.image), a.rotate)
+        res = sg2.process_frame(frame, sg1.detect(frame), frame_id=0)
+        vis = draw(frame, res, sg2)
+        name = os.path.splitext(os.path.basename(a.image))[0] + f"_rot{int(a.rotate)}"
+        cv2.imwrite(os.path.join(OUT_DIR, name + "_vis.jpg"), vis)
+        for r in res:
+            print(f"face {r['face_id']}: accepted={r['accepted']} reasons={r['reject_reasons']} "
+                  f"roll={r['quality'].get('roll_deg')} blur={r['quality'].get('blur')} "
+                  f"method={r['alignment'].get('landmark_method')} {r['processing_ms']} ms")
+        if a.save_json:
+            js = [to_json(r, os.path.join(OUT_DIR, f"{name}_face{r['face_id']}.png")) for r in res]
+            with open(os.path.join(OUT_DIR, name + ".json"), "w") as f:
+                json.dump(js, f, indent=2)
+        print("saved to", OUT_DIR)
+        if not a.no_window:
+            cv2.imshow("SG2", vis)
+            cv2.waitKey(0)
+        return
 
-    page = np.vstack([part_a, np.full((20, part_a.shape[1], 3), 255, np.uint8), part_b])
-    path = os.path.join(OUT, "sg2_demo.png")
-    cv2.imwrite(path, page)
-    print(f"\nPART B - tilted face aligned: accepted={res['accepted']}")
-    print(f"\nSaved picture: {os.path.relpath(path, ROOT)}   <- open this to show sir")
+    cap = cv2.VideoCapture(a.camera if a.camera is not None else a.video)
+    rot, blur, fid = a.rotate, False, 0
+    while True:
+        ok, frame = cap.read()
+        if not ok:
+            break
+        frame = rotate_image(frame, rot)
+        if blur:
+            frame = cv2.GaussianBlur(frame, (0, 0), 4)
+        res = sg2.process_frame(frame, sg1.detect(frame), frame_id=fid)
+        vis = draw(frame, res, sg2)
+        cv2.putText(vis, f"input rotation {rot:+.0f} deg  blur {'ON' if blur else 'off'}",
+                    (10, 20), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 0), 2)
+        if a.save_json:
+            with open(os.path.join(OUT_DIR, "video_results.jsonl"), "a") as f:
+                for r in res:
+                    f.write(json.dumps(to_json(r)) + "\n")
+        if a.no_window:
+            if fid % 30 == 0:
+                print(fid, [(r["face_id"], r["accepted"]) for r in res])
+        else:
+            cv2.imshow("SG2 (r/l rotate, b blur, 0 reset, q quit)", vis)
+            k = cv2.waitKey(1) & 0xFF
+            if k == ord("q"):
+                break
+            if k == ord("r"):
+                rot += 15
+            if k == ord("l"):
+                rot -= 15
+            if k == ord("0"):
+                rot = 0
+            if k == ord("b"):
+                blur = not blur
+        fid += 1
+    cap.release()
+    cv2.destroyAllWindows()
 
 
 if __name__ == "__main__":
