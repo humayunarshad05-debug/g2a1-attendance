@@ -60,5 +60,222 @@
   },
   "landmark_rate": 1.0,
   "ms_per_frame": 6.52
+ },
+ {
+  "dataset": "week5_mock",
+  "mode": "yunet",
+  "params": {
+   "min_face": 20,
+   "score": 0.3,
+   "iou": 0.5
+  },
+  "time": "2026-10-08 08:20",
+  "frames": 30,
+  "gt_faces": 112,
+  "detections": 82,
+  "true_positives": 82,
+  "precision": 1.0,
+  "recall": 0.732,
+  "f1": 0.845,
+  "ap50": 0.732,
+  "fp_per_frame": 0.0,
+  "recall_by_size": {
+   "small(<40)": 0.0,
+   "medium(40-80)": null,
+   "large(>80)": 1.0
+  },
+  "gt_count_by_size": {
+   "small(<40)": 30,
+   "medium(40-80)": 0,
+   "large(>80)": 82
+  },
+  "landmark_rate": 1.0,
+  "ms_per_frame": 6.0
+ },
+ {
+  "dataset": "week5_mock",
+  "mode": "yunet",
+  "params": {
+   "min_face": 20,
+   "score": 0.5,
+   "iou": 0.5
+  },
+  "time": "2026-10-08 08:20",
+  "frames": 30,
+  "gt_faces": 112,
+  "detections": 79,
+  "true_positives": 79,
+  "precision": 1.0,
+  "recall": 0.705,
+  "f1": 0.827,
+  "ap50": 0.705,
+  "fp_per_frame": 0.0,
+  "recall_by_size": {
+   "small(<40)": 0.0,
+   "medium(40-80)": null,
+   "large(>80)": 0.963
+  },
+  "gt_count_by_size": {
+   "small(<40)": 30,
+   "medium(40-80)": 0,
+   "large(>80)": 82
+  },
+  "landmark_rate": 1.0,
+  "ms_per_frame": 6.58
+ },
+ {
+  "dataset": "week5_mock",
+  "mode": "yunet",
+  "params": {
+   "min_face": 20,
+   "score": 0.6,
+   "iou": 0.5
+  },
+  "time": "2026-10-08 08:20",
+  "frames": 30,
+  "gt_faces": 112,
+  "detections": 76,
+  "true_positives": 76,
+  "precision": 1.0,
+  "recall": 0.679,
+  "f1": 0.809,
+  "ap50": 0.679,
+  "fp_per_frame": 0.0,
+  "recall_by_size": {
+   "small(<40)": 0.0,
+   "medium(40-80)": null,
+   "large(>80)": 0.927
+  },
+  "gt_count_by_size": {
+   "small(<40)": 30,
+   "medium(40-80)": 0,
+   "large(>80)": 82
+  },
+  "landmark_rate": 1.0,
+  "ms_per_frame": 6.57
+ },
+ {
+  "dataset": "week5_mock",
+  "mode": "yunet",
+  "params": {
+   "min_face": 20,
+   "score": 0.7,
+   "iou": 0.5
+  },
+  "time": "2026-10-08 08:20",
+  "frames": 30,
+  "gt_faces": 112,
+  "detections": 72,
+  "true_positives": 72,
+  "precision": 1.0,
+  "recall": 0.643,
+  "f1": 0.783,
+  "ap50": 0.643,
+  "fp_per_frame": 0.0,
+  "recall_by_size": {
+   "small(<40)": 0.0,
+   "medium(40-80)": null,
+   "large(>80)": 0.878
+  },
+  "gt_count_by_size": {
+   "small(<40)": 30,
+   "medium(40-80)": 0,
+   "large(>80)": 82
+  },
+  "landmark_rate": 1.0,
+  "ms_per_frame": 6.54
+ },
+ {
+  "dataset": "week5_mock",
+  "mode": "yunet",
+  "params": {
+   "min_face": 20,
+   "score": 0.9,
+   "iou": 0.5
+  },
+  "time": "2026-10-08 08:20",
+  "frames": 30,
+  "gt_faces": 112,
+  "detections": 0,
+  "true_positives": 0,
+  "precision": 0.0,
+  "recall": 0.0,
+  "f1": 0.0,
+  "ap50": 0.0,
+  "fp_per_frame": 0.0,
+  "recall_by_size": {
+   "small(<40)": 0.0,
+   "medium(40-80)": null,
+   "large(>80)": 0.0
+  },
+  "gt_count_by_size": {
+   "small(<40)": 30,
+   "medium(40-80)": 0,
+   "large(>80)": 82
+  },
+  "landmark_rate": null,
+  "ms_per_frame": 6.44
+ },
+ {
+  "dataset": "week5_mock",
+  "mode": "yunet",
+  "params": {
+   "min_face": 10,
+   "score": 0.3,
+   "iou": 0.5
+  },
+  "time": "2026-10-08 08:20",
+  "frames": 30,
+  "gt_faces": 112,
+  "detections": 82,
+  "true_positives": 82,
+  "precision": 1.0,
+  "recall": 0.732,
+  "f1": 0.845,
+  "ap50": 0.732,
+  "fp_per_frame": 0.0,
+  "recall_by_size": {
+   "small(<40)": 0.0,
+   "medium(40-80)": null,
+   "large(>80)": 1.0
+  },
+  "gt_count_by_size": {
+   "small(<40)": 30,
+   "medium(40-80)": 0,
+   "large(>80)": 82
+  },
+  "landmark_rate": 1.0,
+  "ms_per_frame": 6.49
+ },
+ {
+  "dataset": "week5_mock",
+  "mode": "haar",
+  "params": {
+   "min_face": 20,
+   "score": null,
+   "iou": 0.5
+  },
+  "time": "2026-10-08 08:20",
+  "frames": 30,
+  "gt_faces": 112,
+  "detections": 18,
+  "true_positives": 18,
+  "precision": 1.0,
+  "recall": 0.161,
+  "f1": 0.277,
+  "ap50": 0.161,
+  "fp_per_frame": 0.0,
+  "recall_by_size": {
+   "small(<40)": 0.0,
+   "medium(40-80)": null,
+   "large(>80)": 0.22
+  },
+  "gt_count_by_size": {
+   "small(<40)": 30,
+   "medium(40-80)": 0,
+   "large(>80)": 82
+  },
+  "landmark_rate": 0.0,
+  "ms_per_frame": 8.21
  }
 ]
