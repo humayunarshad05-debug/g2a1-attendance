@@ -51,7 +51,7 @@ python module_sg5/test_sg5.py      # Lab 3 gate test
 ```
 
 ## Current performance (mock data)
-Interface ✅. **4/4** correct: S001 and S002 Present, S003 Absent (only a 2-frame glimpse), S004 Absent (never seen); visitor never marked.
+Interface. **4/4** correct: S001 and S002 Present, S003 Absent (only a 2-frame glimpse), S004 Absent (never seen); visitor never marked.
 
 ## Be ready to explain
 - **Why not mark present on the first recognition?** One frame can be wrong. We need repeated evidence.
