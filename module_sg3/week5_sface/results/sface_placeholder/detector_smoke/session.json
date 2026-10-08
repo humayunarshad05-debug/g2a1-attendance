@@ -1,0 +1,7 @@
+{
+  "frames": 1,
+  "faces": 0,
+  "wall_seconds": 0.013501200010068715,
+  "wall_fps": 74.06749024192187,
+  "scope": "capture/decode + detection/alignment + SG3 + output/preview; excludes initialization"
+}

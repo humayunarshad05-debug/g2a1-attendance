@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+models/*.onnx
+models/buffalo_s/
+data/private/
+galleries/
+results/demo*/
+results/real/
+results/deployment/
+sg3-test-*/

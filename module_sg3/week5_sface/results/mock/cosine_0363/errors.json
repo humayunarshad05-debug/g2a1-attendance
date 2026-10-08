@@ -1,0 +1,26 @@
+[
+  {
+    "status": "KNOWN",
+    "student_id": "S002",
+    "score": 0.9,
+    "metric": "cosine",
+    "threshold": 0.363,
+    "reason": "accepted",
+    "inference_version": "1.0.0",
+    "sample": "wrong_identity",
+    "truth": "S001",
+    "latency_ms": 0.004599976819008589
+  },
+  {
+    "status": "KNOWN",
+    "student_id": "S001",
+    "score": 0.4,
+    "metric": "cosine",
+    "threshold": 0.363,
+    "reason": "accepted",
+    "inference_version": "1.0.0",
+    "sample": "near_unknown",
+    "truth": "UNKNOWN",
+    "latency_ms": 0.0044000043999403715
+  }
+]

@@ -1,0 +1,56 @@
+[
+  {
+    "sample": "easy_1",
+    "truth": "S001",
+    "embedding": [
+      0.95,
+      0,
+      0.31224989991991997
+    ]
+  },
+  {
+    "sample": "easy_2",
+    "truth": "S002",
+    "embedding": [
+      0,
+      0.95,
+      0.31224989991991997
+    ]
+  },
+  {
+    "sample": "hard_known",
+    "truth": "S001",
+    "embedding": [
+      0.5,
+      0,
+      0.8660254037844386
+    ]
+  },
+  {
+    "sample": "wrong_identity",
+    "truth": "S001",
+    "embedding": [
+      0,
+      0.9,
+      0.43588989435406733
+    ]
+  },
+  {
+    "sample": "easy_unknown",
+    "truth": "UNKNOWN",
+    "embedding": [
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    "sample": "near_unknown",
+    "truth": "UNKNOWN",
+    "embedding": [
+      0.4,
+      0,
+      0.916515138991168
+    ]
+  }
+]

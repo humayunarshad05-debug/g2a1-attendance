@@ -1,0 +1,29 @@
+{
+  "gallery_schema": "sg3.gallery.v1",
+  "enrollment_version": "1.0.0",
+  "created_utc": "2026-10-07T20:01:15.977175+00:00",
+  "model_fingerprint": "MOCK_VECTOR_V1",
+  "alignment": "mock",
+  "dimension": 3,
+  "aggregation": "unit_mean_then_unit",
+  "identities": [
+    {
+      "student_id": "S001",
+      "embedding": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "sample_count": 1
+    },
+    {
+      "student_id": "S002",
+      "embedding": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "sample_count": 1
+    }
+  ]
+}

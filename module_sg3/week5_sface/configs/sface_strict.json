@@ -1,0 +1,10 @@
+{
+  "backend": "sface",
+  "model_path": "models/face_recognition_sface_2021dec.onnx",
+  "alignment_model_path": "models/face_recognition_sface_2021dec.onnx",
+  "detector_path": "models/face_detection_yunet_2023mar.onnx",
+  "detector_threshold": 0.9,
+  "alignment": "arcface5_112_v1",
+  "metric": "cosine",
+  "threshold": 0.6
+}

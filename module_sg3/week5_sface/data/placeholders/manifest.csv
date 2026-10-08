@@ -1,0 +1,7 @@
+path,student_id,split,condition
+validation/S001/placeholder.png,S001,validation,GEOMETRIC_PLACEHOLDER
+test/S001/placeholder.png,S001,test,GEOMETRIC_PLACEHOLDER
+validation/S002/placeholder.png,S002,validation,GEOMETRIC_PLACEHOLDER
+test/S002/placeholder.png,S002,test,GEOMETRIC_PLACEHOLDER
+validation/UNKNOWN/placeholder.png,UNKNOWN,validation,GEOMETRIC_PLACEHOLDER
+test/UNKNOWN/placeholder.png,UNKNOWN,test,GEOMETRIC_PLACEHOLDER
