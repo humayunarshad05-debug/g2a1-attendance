@@ -1,46 +1,100 @@
-# Jetson Orin Nano 8GB: Setup Checklist (SG-6)
+# Jetson Setup (shared environment for all subgroups)
 
-> Versions change. Check what is actually installed on YOUR board and write it in the table at the bottom.
+Follow these steps **in order** on a fresh Jetson. Anyone following them should
+end up with the same environment, so results from different subgroups can be
+compared. Record every version in the table at the bottom.
 
-## 1. Before touching the board (can do now)
-- [ ] Find out from the lab staff: is JetPack already installed? Which version? Who else uses the board?
-- [ ] Find out: USB webcam or CSI camera?
-- [ ] Get SSH access so the team doesn't need a monitor on it
+## 1. Check the board and JetPack version
 
-## 2. On the board
 ```bash
-cat /etc/nv_tegra_release          # L4T version (tells you the JetPack version)
-python3 --version                  # JetPack 6 = Ubuntu 22.04 with Python 3.10
-sudo nvpmodel -q                   # current power mode (record it for every benchmark!)
-sudo pip3 install jetson-stats     # gives the 'jtop' monitor (reboot / re-login after)
-jtop                               # live CPU/GPU/RAM view;  or: tegrastats
+cat /proc/device-tree/model          # board, e.g. "NVIDIA Jetson Orin Nano Developer Kit"
+cat /etc/nv_tegra_release            # L4T version (tells you the JetPack version)
+python3 --version
 ```
 
-## 3. Get our code running
-```bash
-git clone <our repo>  && cd <repo>
-pip3 install numpy                 # OpenCV usually comes with JetPack: python3 -c "import cv2; print(cv2.__version__)"
-python3 run_all_gate_tests.py      # everything must say PASS on the Jetson too
-python3 integration/run_pipeline.py --camera 0 --max_frames 300
-```
-Note: installing `opencv-python` from pip on the Jetson can replace NVIDIA's build. Check first with the command above before installing anything.
+## 2. Fix the power mode (important for fair FPS numbers)
 
-## 4. Camera test
+Jetson speed depends on its power mode. Always benchmark in the **same** mode.
+
 ```bash
-ls /dev/video*                     # USB camera shows up here
-python3 -c "import cv2; c=cv2.VideoCapture(0); print(c.read()[0])"   # True = works
+sudo nvpmodel -q                     # show current power mode
+sudo nvpmodel -m 0                   # set maximum-performance mode (mode 0 on most boards)
+sudo jetson_clocks                   # lock clocks at maximum for benchmarking
 ```
 
-## 5. Later (Labs 9-10)
-- ONNX Runtime with GPU support for Jetson (NVIDIA provides Jetson-specific builds)
-- Convert models to TensorRT: `/usr/src/tensorrt/bin/trtexec --onnx=model.onnx --fp16 --saveEngine=model.engine`
-- Record FPS / latency / memory for every change in `evaluation/`
+Write down the mode you used; it goes into every results table.
 
-## Record of our environment
+## 3. Check OpenCV and CUDA
+
+JetPack ships its own OpenCV. **Do not run `pip install opencv-python` on the
+Jetson**: the pip version has no CUDA support and hides the system one.
+
+```bash
+python3 -c "import cv2; print(cv2.__version__); print('CUDA devices:', cv2.cuda.getCudaEnabledDeviceCount())"
+```
+
+- `CUDA devices: 1` → OpenCV can use the GPU; the CUDA benchmarks will run.
+- `CUDA devices: 0` → this OpenCV build has no CUDA. The benchmark still runs on
+  CPU and reports the GPU rows as skipped. Record this in the issue log; GPU
+  support needs an OpenCV build with CUDA (or an alternative runtime such as
+  ONNX Runtime GPU), to be decided by the team.
+
+## 4. Get the code
+
+```bash
+git clone https://github.com/humayunarshad05-debug/g2a1-attendance.git
+cd g2a1-attendance
+git checkout integration             # the shared, tested branch
+```
+
+## 5. Python environment
+
+`--system-site-packages` keeps JetPack's CUDA-enabled OpenCV visible inside the
+virtual environment.
+
+```bash
+python3 -m venv --system-site-packages ~/venv-g2a1
+source ~/venv-g2a1/bin/activate
+pip install -r embedded_sg6/requirements.txt
+pip install -r module_sg2/requirements.txt   # repeat for each module you run
+pip freeze > embedded_sg6/env_lock_jetson.txt
+```
+
+Commit `env_lock_jetson.txt` so the exact package versions are versioned.
+
+## 6. Models
+
+```bash
+cd module_sg2 && python3 download_models.py && cd ..
+```
+
+## 7. Run the checks
+
+```bash
+# all subgroup tests + status table
+python3 embedded_sg6/check_integration.py
+
+# CPU vs GPU benchmark of the YuNet detector
+python3 embedded_sg6/jetson_benchmark.py \
+    --model module_sg2/models/face_detection_yunet_2023mar.onnx \
+    --frames 300 --out embedded_sg6/results
+```
+
+While a test runs you can watch CPU, GPU and memory live in a second terminal:
+
+```bash
+sudo tegrastats
+```
+
+## 8. Recorded environment (fill in)
+
 | Item | Value |
 |---|---|
-| JetPack / L4T version | |
-| Python version | |
-| OpenCV version (CUDA yes/no) | |
-| Camera | |
-| Power mode | |
+| Board | |
+| L4T / JetPack | |
+| Power mode (`nvpmodel -q`) | |
+| `jetson_clocks` applied | yes / no |
+| Python | |
+| OpenCV (+ CUDA yes/no) | |
+| Repo commit tested | |
+| Date | |
