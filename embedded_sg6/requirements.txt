@@ -1,0 +1,6 @@
+# SG6 tools. OpenCV is NOT listed on purpose: on the Jetson use JetPack's
+# CUDA-enabled OpenCV (see JETSON_SETUP.md). On a normal PC install
+# opencv-python separately.
+numpy
+psutil
+pytest
