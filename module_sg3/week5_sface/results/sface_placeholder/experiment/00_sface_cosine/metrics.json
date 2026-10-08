@@ -1,0 +1,45 @@
+{
+  "metrics": {
+    "n": 3,
+    "n_known": 2,
+    "n_unknown": 1,
+    "accuracy": 0.6666666666666666,
+    "false_accept_count": 1,
+    "false_reject_count": 0,
+    "wrong_identity_count": 0,
+    "far": 1.0,
+    "frr": 0.0,
+    "unknown_rejection_rate": 0.0,
+    "known_identification_rate": 1.0,
+    "quality_rejected_count": 0,
+    "mean_latency_ms": 14.585700002498925,
+    "p50_latency_ms": 14.267199992900714,
+    "p95_latency_ms": 15.225700015434995,
+    "serial_faces_per_second": 68.56030220206593
+  },
+  "metadata": {
+    "evidence": "placeholder",
+    "config": {
+      "backend": "sface",
+      "model_path": "models/face_recognition_sface_2021dec.onnx",
+      "alignment_model_path": "models/face_recognition_sface_2021dec.onnx",
+      "detector_path": "models/face_detection_yunet_2023mar.onnx",
+      "detector_threshold": 0.9,
+      "alignment": "arcface5_112_v1",
+      "metric": "cosine",
+      "threshold": 0.363
+    },
+    "model_fingerprint": "sface:0ba9fbfa01b5270c96627c4ef784da859931e02f04419c829e83484087c34e79",
+    "gallery_sha256": "c7e6105501c44c28316cc6407daeab7a2a258dfb3474da3832221a05e136f1a2",
+    "manifest_sha256": "e9154b6f34eda7ba4c550e70639e741eb5bb7691089d4ec75945e0c7cf7318f3",
+    "split": "test",
+    "warmup": 5,
+    "opencv": "4.11.0",
+    "timing_scope": "embedding + gallery search; excludes decode/detection/alignment/model load"
+  },
+  "environment": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+    "rss_mb_at_end": 129.65234375
+  }
+}

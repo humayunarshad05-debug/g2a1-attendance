@@ -54,3 +54,8 @@ Interface ✅. **77/77** mock identities correct, including the UNKNOWN visitor.
 - **What is open-set recognition?** The person might not be in our list at all, so we need an "UNKNOWN" answer.
 - **Threshold too low?** Strangers get accepted. **Too high?** Real students become UNKNOWN.
 - **Why not train a classifier with one class per student?** You'd have to retrain whenever a student joins, and it can't say "unknown". Embeddings + gallery just need a new photo.
+
+
+## Week 5 SFace implementation
+
+The existing raw-pixel baseline remains unchanged. The new implementation, independent enrollment/inference, experiments and demos are in [week5_sface](week5_sface/README.md). Read its [team integration notes](week5_sface/docs/TEAM_INTEGRATION.md) before switching the shared pipeline.
