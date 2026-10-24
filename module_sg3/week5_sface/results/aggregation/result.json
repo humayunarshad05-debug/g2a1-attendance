@@ -1,0 +1,58 @@
+{
+ "results": {
+  "strict+mean": {
+   "rank1": 0.612,
+   "known_crops": 121,
+   "stranger_crops": 68,
+   "known_mean": 0.598,
+   "stranger_mean": 0.514,
+   "zero_far_point": {
+    "threshold": 0.63,
+    "identified": 0.306
+   },
+   "seats_enrolled": 13,
+   "seats_held_out": 5
+  },
+  "strict+max": {
+   "rank1": 0.612,
+   "known_crops": 121,
+   "stranger_crops": 68,
+   "known_mean": 0.588,
+   "stranger_mean": 0.516,
+   "zero_far_point": {
+    "threshold": 0.66,
+    "identified": 0.182
+   },
+   "seats_enrolled": 13,
+   "seats_held_out": 5
+  },
+  "wide+mean": {
+   "rank1": 0.597,
+   "known_crops": 176,
+   "stranger_crops": 105,
+   "known_mean": 0.607,
+   "stranger_mean": 0.571,
+   "zero_far_point": {
+    "threshold": 0.78,
+    "identified": 0.006
+   },
+   "seats_enrolled": 22,
+   "seats_held_out": 10
+  },
+  "wide+max": {
+   "rank1": 0.591,
+   "known_crops": 176,
+   "stranger_crops": 105,
+   "known_mean": 0.599,
+   "stranger_mean": 0.57,
+   "zero_far_point": {
+    "threshold": 0.76,
+    "identified": 0.0
+   },
+   "seats_enrolled": 22,
+   "seats_held_out": 10
+  }
+ },
+ "best": "strict+mean",
+ "note": "zero-FAR point = the lowest threshold at which no held-out stranger is accepted; attendance needs that because time turns any non-zero false-accept rate into a false Present"
+}
