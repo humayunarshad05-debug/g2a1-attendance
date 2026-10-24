@@ -1,7 +1,7 @@
 {
   "gallery_schema": "sg3.gallery.v1",
   "enrollment_version": "1.0.0",
-  "created_utc": "2026-10-07T20:01:15.977175+00:00",
+  "created_utc": "2026-10-24T08:34:12.163277+00:00",
   "model_fingerprint": "MOCK_VECTOR_V1",
   "alignment": "mock",
   "dimension": 3,

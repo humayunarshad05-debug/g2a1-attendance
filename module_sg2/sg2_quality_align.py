@@ -323,10 +323,17 @@ class FaceQualityAligner:
 
     def quality_score(self, q):
         c = self.cfg
-        parts = [min(1.0, q["face_size"] / (2.0 * c["min_face_size"])),
-                 min(1.0, q["blur"] / (2.0 * c["min_blur"])),
+        # The score is "how far past the minimum are we", so each threshold is a
+        # divisor. A threshold of 0 is legitimate (it means "do not reject on this
+        # at all", which SG-3's size experiments need), so guard the division
+        # instead of crashing: with no minimum, anything non-zero scores full marks.
+        def _ratio(value, minimum):
+            return 1.0 if minimum <= 0 else min(1.0, value / (2.0 * minimum))
+
+        parts = [_ratio(q["face_size"], c["min_face_size"]),
+                 _ratio(q["blur"], c["min_blur"]),
                  max(0.0, 1.0 - abs(q["brightness"] - 128.0) / 128.0),
-                 min(1.0, q["contrast"] / (2.0 * c["min_contrast"]))]
+                 _ratio(q["contrast"], c["min_contrast"])]
         if q.get("yaw_dev") is not None:
             parts.append(max(0.0, 1.0 - q["yaw_dev"] / 0.5))
         return round(float(np.mean(parts)), 3)

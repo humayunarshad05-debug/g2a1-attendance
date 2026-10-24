@@ -1,0 +1,8 @@
+{
+  "present_student_ids": [],
+  "first_true_observation_seconds": {},
+  "scenario": "empty_session",
+  "seed": 1001,
+  "split": "holdout",
+  "label_source": "hand-defined synthetic scenario"
+}

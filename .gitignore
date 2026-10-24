@@ -24,3 +24,8 @@ Class Dataset/
 *.mov
 *.MOV
 datasets/raw/
+module_sg2/test_data/
+module_sg2/models/
+module_sg2/results/
+module_sg3/week5_sface/galleries/
+module_sg3/week5_sface/data/private/

@@ -10,33 +10,76 @@ Camera → SG-1 Detect → SG-2 Quality/Align → SG-3 Recognize → SG-4 Track 
 ## Quick start (every member should do this once)
 ```bash
 pip install -r requirements.txt
-python run_all_gate_tests.py
+python run_all_gate_tests.py          # 7/7 - every module + the pipeline on mock data
+python3 embedded_sg6/check_integration.py   # 9/9 - the same check CI runs on every PR
 ```
-You should see `PASS` for every module, then the attendance result: **4/4 correct** on mock data.
+
+## Where the project stands (Week 8, midterm)
+
+| SG | Module | Reached | Headline result on our own recording |
+|---|---|---|---|
+| 1 | Detection | Lab 8 | YuNet @0.5 native: **P 0.964 / R 0.976 / F1 0.970**, 72 ms |
+| 2 | Quality & alignment | Lab 8 | Config E: residual tilt **18.4° → 1.8°**; defaults accept only **2.5%** of real faces |
+| 3 | Recognition | Lab 8 | cosine 0.60: **FAR 0.0%**, zero wrong identities; portrait gallery **does not transfer** to our camera |
+| 4 | Tracking | Lab 8 | IoU + `max_missed=15`: **2 ID switches**, 0.75 ms. SORT measured as worse |
+| 5 | Attendance decision | Lab 8 | `vote_60`: 4 false attendances vs baseline 8 — **synthetic data only** |
+| 6 | Jetson & integration | Lab 8 | whole system **2.7 FPS on a laptop**; **no Jetson measurements exist** |
+
+**Start here for the midterm:** [`documentation/WEEK8_MIDTERM_TEAM.md`](documentation/WEEK8_MIDTERM_TEAM.md)
+— demo running order, rubric mapping, and the three gaps to state out loud.
+Each pair has its own `module_sgN/WEEK8_MIDTERM.md` with a timed script and a
+"be ready to explain" list.
+
+## The whole system on real video
+```bash
+python integration/run_pipeline.py \
+    --video "Class Dataset/CR # 29 - Tuesday 6 Oct 2026 - 1155 to 1305.mp4" \
+    --detector yunet --score 0.5 --start 1200 --every 25 --max_frames 30 \
+    --recognizer sface --gallery module_sg3/week5_sface/galleries/verified.json \
+    --sg2_config module_sg1/weekly_work/lab8_integration_gate/sg2_relaxed.json
+```
 
 ## What's where
 | Folder | Owner | Contents |
 |---|---|---|
-| `interfaces/` | whole team | **`INTERFACES.md` (frozen V1 contract)**, `validate.py` (automatic checker), `make_mock_data.py` (fake test data) |
-| `module_sg1/` | Abbas, Hamayun | face detection (Haar baseline) |
+| `interfaces/` | whole team | **`INTERFACES.md` (frozen V1 contract)**, `validate.py`, `make_mock_data.py` |
+| `module_sg1/` | Abbas, Hamayun | face detection — Haar, YuNet, SCRFD, tiled inference |
 | `module_sg2/` | Ibraheem, Haleema | quality checks + 5-point alignment |
-| `module_sg3/` | Mudassar, Taha | recognition with UNKNOWN rejection |
-| `module_sg4/` | Shehryar, Hussain | IoU tracker with identity voting |
+| `module_sg3/` | Mudassar, Taha | recognition with UNKNOWN rejection (SFace) |
+| `module_sg4/` | Shehryar, Hussain | IoU / SORT / ByteTrack tracking with identity voting |
 | `module_sg5/` | Omer, Mahad | attendance decision rules |
-| `embedded_sg6/` | Rizwan, Ghulam | Jetson setup guide |
-| `integration/` | SG-6 | `run_pipeline.py`, the full system (mock / video / camera) |
-| `datasets/` | whole team | dataset list and recording rules (no big files in git!) |
-| `evaluation/` | whole team | agreed metrics + results log |
-| `documentation/` | lead | system definition, meeting agenda, **Lab 3 checklist**, status board |
+| `embedded_sg6/` | Rizwan, Ghulam | Jetson setup, benchmark, integration check |
+| `integration/` | SG-6 | `run_pipeline.py` — the full system (mock / video / camera) |
+| `datasets/` | whole team | **how the test set and enrolment set are built** + consent rules |
+| `evaluation/` | whole team | agreed metrics and every logged result |
+| `documentation/` | lead | system definition, status board, midterm pack, report template |
 
-Every module folder has a `README.md` with: its **Lab 1** definition, **Lab 2** candidate methods, **Lab 3** interface/data/metrics/experiment plan, how to run, current performance, and **"Be ready to explain"** questions.
+Every module folder has a `README.md`, a `WEEK8_MIDTERM.md`, and `weekly_work/labN_*/`
+write-ups for each lab.
+
+## Our data
+Both live outside git (gitignored, and they are photographs of identifiable classmates):
+
+* **`Class Dataset/CR # 29 ... .mp4`** — 70 min, 2560x1440, ~30 students. The real test data.
+* **`Class Dataset/IMG_*.HEIC`** — 52 enrolment portraits (2 captures per student).
+
+`datasets/README.md` has the procedure for turning both into labelled sets, the
+annotation protocol, and the consent rules. **Nobody's face, gallery or embedding goes
+into git.**
 
 ## Important honesty notes
-- The mock data is **cartoon faces**. It proves the modules **connect correctly** (the Lab 3 gate). It does **not** prove accuracy. Real accuracy is measured from Lab 4 onward on real data.
-- The baselines (Haar, raw-pixel recognition, IoU tracker, count rule) are deliberately simple. Labs 4–7 replace/improve them using experiments.
+- Mock data is **cartoon faces**. It proves the modules **connect** (the Lab 3 gate). It
+  proves nothing about accuracy. Only results tagged `cr29` are accuracy evidence.
+- SG-1's ground truth was **seeded by detectors and corrected by hand**, so its recall
+  figures are upper bounds. Stated wherever they appear.
+- **SG-5's attendance results are entirely synthetic.**
+- **There are no Jetson measurements.** Every timing in this repository is a laptop CPU.
+- **No end-to-end attendance accuracy exists**, because no lecture has a manual roll call
+  and enrolment does not yet transfer to the classroom camera.
 
 ## Git rules (from the project guide)
-- `main` = stable, integrated code only (protect it in GitHub settings)
+- `main` = stable, integrated code only (protected in GitHub settings)
 - Each pair works on its own branch and merges by **pull request** reviewed by another member
 - Commit often with meaningful messages ("SG-2: tune blur threshold to 120 after test on 200 crops")
 - Tag working versions at every gate: `git tag lab3-gate`
+- Before committing, check `git status` — personal data belongs under the gitignored paths

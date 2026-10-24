@@ -1,0 +1,20 @@
+Title,Status,Labels,Assignee,Notes
+W5 | SG1 | YuNet threshold sweep vs Haar baseline,Done,"W5,SG1,Test",Abbas/Hamayun,evaluation/sg1_results.json + WEEK5_RESULTS.md
+W5 | SG1 | Real-photo check: small/distant/occluded faces,Done,"W5,SG1,Test",Abbas/Hamayun,haar_real_test.png / yunet_real_test.png
+W5 | SG1 | Pull origin/main and push local commit,To Do,"W5,SG1,Integration",Abbas/Hamayun,history diverged - ahead 1 behind 8
+W5 | SG2 | 5-config alignment/landmark comparison (A-E),Done,"W5,SG2,Test",Ibraheem/Haleema,module_sg2/README.md Week5 section
+W5 | SG2 | Blur threshold sweep (min_blur=60 selected),Done,"W5,SG2,Test",Ibraheem/Haleema,
+W5 | SG2 | Tune thresholds on real classroom frames,To Do,"W5,SG2,Research",Ibraheem/Haleema,pending real data collection
+W5 | SG3 | SFace cosine/L2 threshold synthetic comparison,Done,"W5,SG3,Test",Mudassar/Taha,results/mock/comparison.csv
+W5 | SG3 | Merge sg3/week5-sface-deployment into main,To Do,"W5,SG3,Integration",Mudassar/Taha,blocks GitHub-readiness credit
+W5 | SG3 | Real enrolled/unknown face comparison,To Do,"W5,SG3,Research",Mudassar/Taha,replace Not Verified cells
+W5 | SG4 | Week 4 baseline tracker check-in,To Do,"W5,SG4,Code",Shehryar/Hussain,no commits found yet
+W5 | SG4 | Compare tracker/association parameter configs,To Do,"W5,SG4,Test",Shehryar/Hussain,assoc threshold / lost-track duration
+W5 | SG5 | Week 4 baseline decision rule check-in,To Do,"W5,SG5,Code",Omer/Mahad,count+duration rule already coded
+W5 | SG5 | Implement + compare sliding-window voting rule,To Do,"W5,SG5,Test",Omer/Mahad,see SG5_Progress_Report.pdf plan
+W5 | SG6 | Verify Jetson/Git integration environment,To Do,"W5,SG6,Integration",Rizwan/Ghulam,jetson_setup.md env table blank
+W5 | SG6 | Run one upstream module on Jetson + record FPS,To Do,"W5,SG6,Test",Rizwan/Ghulam,
+W5 | LEAD | Set up GitHub Project board,In Progress,"W5,Documentation",Ibraheem,this board
+W5 | LEAD | Submit team cooperation status report,To Do,"W5,Documentation",Ibraheem,Green/Amber/Red per SG - +1 bonus
+W5 | LEAD | Hold + document one coordination meeting,To Do,"W5,Documentation",Ibraheem,+1 bonus
+W5 | TEAM | Rank >=3 reference implementations per module,To Do,"W5,Research",,optional +5 bonus

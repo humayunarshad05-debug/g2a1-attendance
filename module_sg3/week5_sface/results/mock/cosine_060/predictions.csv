@@ -1,7 +1,7 @@
 status,student_id,score,metric,threshold,reason,inference_version,sample,truth,latency_ms
-KNOWN,S001,0.95,cosine,0.6,accepted,1.0.0,easy_1,S001,0.02269999822601676
-KNOWN,S002,0.95,cosine,0.6,accepted,1.0.0,easy_2,S002,0.008399976650252938
-UNKNOWN,,0.5000000000000001,cosine,0.6,below_operating_point,1.0.0,hard_known,S001,0.00790000194683671
-KNOWN,S002,0.9,cosine,0.6,accepted,1.0.0,wrong_identity,S001,0.006599992047995329
-UNKNOWN,,0.0,cosine,0.6,below_operating_point,1.0.0,easy_unknown,UNKNOWN,0.006799993570894003
-UNKNOWN,,0.4,cosine,0.6,below_operating_point,1.0.0,near_unknown,UNKNOWN,0.006799993570894003
+KNOWN,S001,0.95,cosine,0.6,accepted,1.0.0,easy_1,S001,0.008666999999996927
+KNOWN,S002,0.95,cosine,0.6,accepted,1.0.0,easy_2,S002,0.004666999999999866
+UNKNOWN,,0.5000000000000001,cosine,0.6,below_operating_point,1.0.0,hard_known,S001,0.004125000000000656
+KNOWN,S002,0.9,cosine,0.6,accepted,1.0.0,wrong_identity,S001,0.00408400000000142
+UNKNOWN,,0.0,cosine,0.6,below_operating_point,1.0.0,easy_unknown,UNKNOWN,0.004416999999999616
+UNKNOWN,,0.4,cosine,0.6,below_operating_point,1.0.0,near_unknown,UNKNOWN,0.00404200000000271

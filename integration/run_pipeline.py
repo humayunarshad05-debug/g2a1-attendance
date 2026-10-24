@@ -33,7 +33,7 @@ for sub in ["module_sg1", "module_sg2", "module_sg3", "module_sg4", "module_sg5"
 from detector import FaceDetector            # noqa: E402
 from sg2_quality_align import FaceQualityAligner  # noqa: E402
 from recognizer import FaceRecognizer        # noqa: E402
-from tracker import IoUTracker               # noqa: E402
+from tracker import IoUTracker, SortTracker  # noqa: E402
 from attendance import AttendanceDecider     # noqa: E402
 import validate as V                         # noqa: E402
 
@@ -146,6 +146,14 @@ def main():
     ap.add_argument("--tiles", default=None, help="SG-1 tiled inference, e.g. 2x2")
     ap.add_argument("--sg2_config", default=None,
                     help="SG-2 config JSON (default = SG-2's own defaults)")
+    ap.add_argument("--recognizer", default="baseline", choices=["baseline", "sface"],
+                    help="baseline = SG-3's Lab 3 raw-pixel matcher (mock data only); "
+                         "sface = SG-3's real SFace model, needs --gallery")
+    ap.add_argument("--sg3_config", default=os.path.join(
+        ROOT, "module_sg3", "week5_sface", "configs", "sface_strict.json"))
+    ap.add_argument("--gallery", default=None, help="SG-3 gallery JSON for --recognizer sface")
+    ap.add_argument("--tracker", default="iou", choices=["iou", "sort", "byte"],
+                    help="SG-4 association; see module_sg4/weekly_work for the comparison")
     ap.add_argument("--check_interfaces", action="store_true", default=True)
     args = ap.parse_args()
     use_mock = args.video is None and args.camera is None
@@ -160,9 +168,27 @@ def main():
         print(f"SG-1: {args.detector} score={args.score} "
               f"resize={args.resize or 'native'} tiles={args.tiles or 'none'}")
     aligner = FaceQualityAligner(args.sg2_config)
-    recognizer = FaceRecognizer()
-    tracker = IoUTracker()
-    enrolled = enroll_students(aligner, recognizer)
+    if args.recognizer == "sface":
+        if not args.gallery:
+            raise SystemExit("--recognizer sface needs --gallery "
+                             "(build one: module_sg3/week5_sface/scripts/enroll.py)")
+        sys.path.insert(0, os.path.join(ROOT, "module_sg3", "week5_sface"))
+        from sg3.team_adapter import TeamFaceRecognizer      # noqa: E402
+        recognizer = TeamFaceRecognizer(args.sg3_config, args.gallery)
+        print(f"SG-3: SFace, gallery={os.path.basename(args.gallery)}, "
+              f"config={os.path.basename(args.sg3_config)}")
+    else:
+        recognizer = FaceRecognizer()
+    if args.tracker == "iou":
+        tracker = IoUTracker()
+    else:
+        tracker = SortTracker(max_missed=15, byte_two_stage=(args.tracker == "byte"))
+    if args.recognizer == "sface":
+        enrolled = recognizer.matcher.student_ids() if hasattr(recognizer.matcher, "student_ids") \
+            else [e["student_id"] for e in json.load(open(args.gallery))["identities"]]
+        print(f"  {len(enrolled)} students already enrolled in the gallery")
+    else:
+        enrolled = enroll_students(aligner, recognizer)
     decider = AttendanceDecider(enrolled)
 
     timing = {k: 0.0 for k in ["SG-1 detect", "SG-2 quality", "SG-3 recognize", "SG-4 track", "SG-5 decide"]}

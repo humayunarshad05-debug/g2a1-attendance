@@ -1,0 +1,9 @@
+{
+  "name": "persistence_3s_strict",
+  "rule": "persistence",
+  "minimum_span_seconds": 3.0,
+  "evidence_window_seconds": 8.0,
+  "minimum_observations": 4,
+  "confidence_threshold": 0.85,
+  "minimum_mean_confidence": 0.85
+}

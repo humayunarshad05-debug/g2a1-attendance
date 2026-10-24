@@ -1,0 +1,16 @@
+{
+  "present_student_ids": [
+    "S001",
+    "S002",
+    "S003"
+  ],
+  "first_true_observation_seconds": {
+    "S001": 0.0,
+    "S002": 0.0,
+    "S003": 0.0
+  },
+  "scenario": "simultaneous_students",
+  "seed": 1001,
+  "split": "holdout",
+  "label_source": "hand-defined synthetic scenario"
+}

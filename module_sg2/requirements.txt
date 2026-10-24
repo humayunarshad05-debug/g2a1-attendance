@@ -1,0 +1,4 @@
+# SG-2 Face Quality, Alignment & Preprocessing
+# CPU only - no GPU, no training, no model downloads beyond the 230 KB YuNet file.
+opencv-python>=4.8        # needs cv2.FaceDetectorYN for the landmark finder
+numpy>=1.21

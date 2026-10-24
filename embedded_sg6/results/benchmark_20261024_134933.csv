@@ -1,0 +1,2 @@
+workload,backend,resolution,frames,latency_mean_ms,latency_p50_ms,latency_p95_ms,fps,rss_before_mb,rss_after_mb,sys_ram_peak_mb,gpu_util_mean_pct
+yunet,cpu,2560x1440,60,87.47,83.84,102.07,11.4,,,,

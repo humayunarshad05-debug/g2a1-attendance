@@ -1,0 +1,209 @@
+[
+ {
+  "dataset": "cr29",
+  "faces": 314,
+  "time": "2026-10-24 13:50",
+  "sweep": [
+   {
+    "min_face_size": 40,
+    "max_yaw_dev": 0.22,
+    "accepted": 8,
+    "accept_%": 2.5,
+    "top_reason": "extreme_pose_yaw",
+    "ms_per_face": 1.02
+   },
+   {
+    "min_face_size": 40,
+    "max_yaw_dev": 0.3,
+    "accepted": 14,
+    "accept_%": 4.5,
+    "top_reason": "extreme_pose_yaw",
+    "ms_per_face": 0.9
+   },
+   {
+    "min_face_size": 40,
+    "max_yaw_dev": 0.45,
+    "accepted": 42,
+    "accept_%": 13.4,
+    "top_reason": "too_small",
+    "ms_per_face": 0.87
+   },
+   {
+    "min_face_size": 40,
+    "max_yaw_dev": 0.6,
+    "accepted": 75,
+    "accept_%": 23.9,
+    "top_reason": "too_small",
+    "ms_per_face": 0.88
+   },
+   {
+    "min_face_size": 40,
+    "max_yaw_dev": 1.0,
+    "accepted": 102,
+    "accept_%": 32.5,
+    "top_reason": "too_small",
+    "ms_per_face": 0.87
+   },
+   {
+    "min_face_size": 32,
+    "max_yaw_dev": 0.22,
+    "accepted": 13,
+    "accept_%": 4.1,
+    "top_reason": "extreme_pose_yaw",
+    "ms_per_face": 0.87
+   },
+   {
+    "min_face_size": 32,
+    "max_yaw_dev": 0.3,
+    "accepted": 30,
+    "accept_%": 9.6,
+    "top_reason": "extreme_pose_yaw",
+    "ms_per_face": 0.87
+   },
+   {
+    "min_face_size": 32,
+    "max_yaw_dev": 0.45,
+    "accepted": 88,
+    "accept_%": 28.0,
+    "top_reason": "extreme_pose_yaw",
+    "ms_per_face": 0.87
+   },
+   {
+    "min_face_size": 32,
+    "max_yaw_dev": 0.6,
+    "accepted": 136,
+    "accept_%": 43.3,
+    "top_reason": "too_small",
+    "ms_per_face": 0.87
+   },
+   {
+    "min_face_size": 32,
+    "max_yaw_dev": 1.0,
+    "accepted": 184,
+    "accept_%": 58.6,
+    "top_reason": "too_small",
+    "ms_per_face": 0.88
+   },
+   {
+    "min_face_size": 24,
+    "max_yaw_dev": 0.22,
+    "accepted": 26,
+    "accept_%": 8.3,
+    "top_reason": "extreme_pose_yaw",
+    "ms_per_face": 0.86
+   },
+   {
+    "min_face_size": 24,
+    "max_yaw_dev": 0.3,
+    "accepted": 55,
+    "accept_%": 17.5,
+    "top_reason": "extreme_pose_yaw",
+    "ms_per_face": 0.87
+   },
+   {
+    "min_face_size": 24,
+    "max_yaw_dev": 0.45,
+    "accepted": 138,
+    "accept_%": 43.9,
+    "top_reason": "extreme_pose_yaw",
+    "ms_per_face": 0.87
+   },
+   {
+    "min_face_size": 24,
+    "max_yaw_dev": 0.6,
+    "accepted": 197,
+    "accept_%": 62.7,
+    "top_reason": "extreme_pose_yaw",
+    "ms_per_face": 0.87
+   },
+   {
+    "min_face_size": 24,
+    "max_yaw_dev": 1.0,
+    "accepted": 264,
+    "accept_%": 84.1,
+    "top_reason": "extreme_pose_yaw",
+    "ms_per_face": 0.87
+   },
+   {
+    "min_face_size": 22,
+    "max_yaw_dev": 0.22,
+    "accepted": 27,
+    "accept_%": 8.6,
+    "top_reason": "extreme_pose_yaw",
+    "ms_per_face": 0.87
+   },
+   {
+    "min_face_size": 22,
+    "max_yaw_dev": 0.3,
+    "accepted": 59,
+    "accept_%": 18.8,
+    "top_reason": "extreme_pose_yaw",
+    "ms_per_face": 0.87
+   },
+   {
+    "min_face_size": 22,
+    "max_yaw_dev": 0.45,
+    "accepted": 143,
+    "accept_%": 45.5,
+    "top_reason": "extreme_pose_yaw",
+    "ms_per_face": 0.87
+   },
+   {
+    "min_face_size": 22,
+    "max_yaw_dev": 0.6,
+    "accepted": 202,
+    "accept_%": 64.3,
+    "top_reason": "extreme_pose_yaw",
+    "ms_per_face": 0.86
+   },
+   {
+    "min_face_size": 22,
+    "max_yaw_dev": 1.0,
+    "accepted": 270,
+    "accept_%": 86.0,
+    "top_reason": "extreme_pose_yaw",
+    "ms_per_face": 0.87
+   },
+   {
+    "min_face_size": 16,
+    "max_yaw_dev": 0.22,
+    "accepted": 27,
+    "accept_%": 8.6,
+    "top_reason": "extreme_pose_yaw",
+    "ms_per_face": 0.87
+   },
+   {
+    "min_face_size": 16,
+    "max_yaw_dev": 0.3,
+    "accepted": 59,
+    "accept_%": 18.8,
+    "top_reason": "extreme_pose_yaw",
+    "ms_per_face": 0.87
+   },
+   {
+    "min_face_size": 16,
+    "max_yaw_dev": 0.45,
+    "accepted": 143,
+    "accept_%": 45.5,
+    "top_reason": "extreme_pose_yaw",
+    "ms_per_face": 0.87
+   },
+   {
+    "min_face_size": 16,
+    "max_yaw_dev": 0.6,
+    "accepted": 202,
+    "accept_%": 64.3,
+    "top_reason": "extreme_pose_yaw",
+    "ms_per_face": 0.87
+   },
+   {
+    "min_face_size": 16,
+    "max_yaw_dev": 1.0,
+    "accepted": 270,
+    "accept_%": 86.0,
+    "top_reason": "extreme_pose_yaw",
+    "ms_per_face": 0.87
+   }
+  ]
+ }
+]

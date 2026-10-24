@@ -1,0 +1,8 @@
+{
+  "name": "vote_90_strict",
+  "rule": "vote",
+  "vote_ratio": 0.9,
+  "minimum_observations": 4,
+  "confidence_threshold": 0.85,
+  "minimum_mean_confidence": 0.85
+}

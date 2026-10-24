@@ -1,0 +1,15 @@
+{
+  "name": "vote_60",
+  "rule": "vote",
+  "confidence_threshold": 0.7,
+  "minimum_observations": 3,
+  "evidence_window_seconds": 5.0,
+  "minimum_span_seconds": 2.0,
+  "maximum_gap_seconds": 1.5,
+  "minimum_mean_confidence": 0.75,
+  "vote_ratio": 0.6,
+  "minimum_sample_interval_seconds": 0.25,
+  "maximum_track_history": 256,
+  "maximum_active_tracks": 1024,
+  "maximum_observation_ids": 100000
+}

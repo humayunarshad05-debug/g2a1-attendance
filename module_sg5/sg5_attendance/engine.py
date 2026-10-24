@@ -1,4 +1,5 @@
 """Convert fresh, time-spaced identity evidence into auditable attendance records."""
+from __future__ import annotations
 # CHANGE NOTES (2026-10-05): Streaming decisions (line 49); Explicit session finalization (line 161).
 
 from collections import Counter, deque

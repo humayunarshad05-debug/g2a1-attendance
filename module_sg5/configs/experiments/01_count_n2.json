@@ -1,0 +1,7 @@
+{
+  "name": "count_n2",
+  "rule": "count",
+  "minimum_observations": 2,
+  "confidence_threshold": 0.7,
+  "minimum_mean_confidence": 0.75
+}

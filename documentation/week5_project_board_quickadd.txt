@@ -1,0 +1,19 @@
+W5 | SG1 | YuNet threshold sweep vs Haar baseline
+W5 | SG1 | Real-photo check: small/distant/occluded faces
+W5 | SG1 | Pull origin/main and push local commit
+W5 | SG2 | 5-config alignment/landmark comparison (A-E)
+W5 | SG2 | Blur threshold sweep (min_blur=60 selected)
+W5 | SG2 | Tune thresholds on real classroom frames
+W5 | SG3 | SFace cosine/L2 threshold synthetic comparison
+W5 | SG3 | Merge sg3/week5-sface-deployment into main
+W5 | SG3 | Real enrolled/unknown face comparison
+W5 | SG4 | Week 4 baseline tracker check-in
+W5 | SG4 | Compare tracker/association parameter configs
+W5 | SG5 | Week 4 baseline decision rule check-in
+W5 | SG5 | Implement + compare sliding-window voting rule
+W5 | SG6 | Verify Jetson/Git integration environment
+W5 | SG6 | Run one upstream module on Jetson + record FPS
+W5 | LEAD | Set up GitHub Project board
+W5 | LEAD | Submit team cooperation status report
+W5 | LEAD | Hold + document one coordination meeting
+W5 | TEAM | Rank >=3 reference implementations per module

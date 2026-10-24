@@ -1,0 +1,8 @@
+{
+  "present_student_ids": [],
+  "first_true_observation_seconds": {},
+  "scenario": "duplicate_observation",
+  "seed": 103,
+  "split": "development",
+  "label_source": "hand-defined synthetic scenario"
+}
