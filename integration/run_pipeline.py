@@ -6,8 +6,13 @@ run_pipeline.py  -  the WHOLE system, end to end (owned by SG-6).
 
 USAGE (from the repo root):
     python integration/run_pipeline.py                      # mock data (default)
-    python integration/run_pipeline.py --video myclass.mp4  # real video, Haar detector
+    python integration/run_pipeline.py --video myclass.mp4  # real video
     python integration/run_pipeline.py --camera 0           # live camera (Jetson / laptop)
+
+    # Lab 8 integration gate: real SG-1 output (not mock) into SG-2 and onward,
+    # using the detector SG-1 chose on evidence in Lab 6 (see module_sg1/README.md)
+    python integration/run_pipeline.py --video "Class Dataset/....mp4" \
+        --detector yunet --score 0.5 --every 250 --max_frames 12
 
 It also measures how long every module takes (milliseconds per frame) and the
 overall FPS. These numbers are what SG-6 reports in Labs 9-10 on the Jetson.
@@ -91,12 +96,23 @@ def frame_source(args):
     if not cap.isOpened():
         raise SystemExit("Could not open video/camera")
     fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
+    start = int(args.start * fps)
     i = 0
     while True:
-        ok, frame = cap.read()
-        if not ok or (args.max_frames and i >= args.max_frames):
+        if args.max_frames and i >= args.max_frames:
             break
-        yield i, round(i / fps, 3), frame
+        src = start + i * max(1, args.every)
+        if args.every > 1 or start:
+            # --every N: a lecture changes slowly, so consecutive frames are near
+            # duplicates. SEEK to each sample instead of decoding everything in
+            # between - on a 70-minute recording that is the difference between
+            # a 10-second demo and a 10-minute one. (A camera cannot seek, but a
+            # camera has no backlog to skip either.)
+            cap.set(cv2.CAP_PROP_POS_FRAMES, src)
+        ok, frame = cap.read()
+        if not ok:
+            break
+        yield i, round(src / fps, 3), frame
         i += 1
     cap.release()
 
@@ -121,12 +137,29 @@ def main():
     ap.add_argument("--video", default=None)
     ap.add_argument("--camera", type=int, default=None)
     ap.add_argument("--max_frames", type=int, default=0)
+    ap.add_argument("--every", type=int, default=1, help="use every Nth video frame")
+    ap.add_argument("--start", type=float, default=0.0, help="start this many seconds into the video")
+    ap.add_argument("--detector", default="yunet", choices=["haar", "yunet", "scrfd"],
+                    help="SG-1 mode for video/camera input (mock input always uses mock)")
+    ap.add_argument("--score", type=float, default=0.5, help="SG-1 score threshold")
+    ap.add_argument("--resize", type=int, default=0, help="SG-1 inference resolution (0 = native)")
+    ap.add_argument("--tiles", default=None, help="SG-1 tiled inference, e.g. 2x2")
+    ap.add_argument("--sg2_config", default=None,
+                    help="SG-2 config JSON (default = SG-2's own defaults)")
     ap.add_argument("--check_interfaces", action="store_true", default=True)
     args = ap.parse_args()
     use_mock = args.video is None and args.camera is None
 
-    detector = FaceDetector("mock", os.path.join(MOCK, "sg1_output.json")) if use_mock else FaceDetector("haar")
-    aligner = FaceQualityAligner()
+    if use_mock:
+        detector = FaceDetector("mock", os.path.join(MOCK, "sg1_output.json"))
+    else:
+        kw = dict(resize=args.resize, tiles=args.tiles)
+        if args.detector in ("yunet", "scrfd"):
+            kw["score_threshold"] = args.score
+        detector = FaceDetector(args.detector, **kw)
+        print(f"SG-1: {args.detector} score={args.score} "
+              f"resize={args.resize or 'native'} tiles={args.tiles or 'none'}")
+    aligner = FaceQualityAligner(args.sg2_config)
     recognizer = FaceRecognizer()
     tracker = IoUTracker()
     enrolled = enroll_students(aligner, recognizer)
@@ -134,6 +167,7 @@ def main():
 
     timing = {k: 0.0 for k in ["SG-1 detect", "SG-2 quality", "SG-3 recognize", "SG-4 track", "SG-5 decide"]}
     n_frames, n_faces, n_rejected = 0, 0, 0
+    reject_counts = {}      # why SG-2 threw real faces away - the Lab 8 gate question
     t_start = time.perf_counter()
 
     for frame_id, ts, frame in frame_source(args):
@@ -158,6 +192,8 @@ def main():
                 sid, conf = r["student_id"], r["confidence"]
             else:
                 n_rejected += 1
+                for reason in q["quality_details"]["sg2_reject_reasons"] or ["unknown"]:
+                    reject_counts[reason] = reject_counts.get(reason, 0) + 1
             c = time.perf_counter()
             t_q += b - a
             t_r += c - b
@@ -192,7 +228,11 @@ def main():
         print(f"  {k:15s} {1000 * v / max(1, n_frames):7.2f} ms")
     print(f"  Overall: {n_frames} frames in {total:.2f}s = {n_frames / max(total, 1e-9):.1f} FPS "
           f"(this PC; must be re-measured on the Jetson)")
-    print(f"  Faces detected: {n_faces}, rejected by SG-2: {n_rejected}")
+    print(f"  Faces detected: {n_faces}, rejected by SG-2: {n_rejected} "
+          f"({100 * n_rejected / max(1, n_faces):.0f}%), accepted: {n_faces - n_rejected}")
+    if reject_counts:
+        print("  SG-2 reject reasons: " +
+              ", ".join(f"{k}={v}" for k, v in sorted(reject_counts.items(), key=lambda kv: -kv[1])))
 
     if use_mock:
         expected = json.load(open(os.path.join(MOCK, "expected_attendance.json")))
