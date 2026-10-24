@@ -1,0 +1,52 @@
+# Week 8 board items — 2-A1 Attendance Sprint Board
+#
+# GitHub Projects (v2) has NO CSV import. Three ways to get these onto the board:
+#
+#   1. FASTEST — draft items. Open the board, click "+ Add item" in a column and paste
+#      one title per line from the lists below. Draft items need no issue.
+#
+#   2. PROPER — real issues. Create an issue per line (they then carry labels,
+#      assignees and links to commits), then drag it onto the board. The matching
+#      labels/assignees/notes for each are in week8_project_board.csv.
+#
+#   3. AUTOMATIC — in the board: ... menu > Workflows > "Auto-add to project",
+#      filter `is:issue is:open`. Every new issue lands in Todo by itself, so route 2
+#      then needs no dragging.
+#
+# The six CRITICAL items are the ones that carry marks. Everything else is cleanup.
+
+## TO DO (paste into the Todo column)
+W8 | SG6 | Boot the Jetson and record ONE benchmark row
+W8 | SG6 | Fill the Jetson environment table
+W8 | SG6 | Decide camera placement
+W8 | TEAM | Fill roster.csv - student ID + written consent per photo
+W8 | SG3 | Re-enrol 3-5 crops per student THROUGH the classroom camera
+W8 | TEAM | Manual roll call for one recorded lecture
+W8 | SG1+SG2+SG3 | Settle integration issue 6 - SG-2 field names vs frozen contract
+W8 | SG2+SG3 | Agree the deployment quality thresholds
+W8 | LEAD | Hold and minute one coordination meeting
+W8 | SG1 | Label the remaining 9 extracted frames
+W8 | SG4 | Hand-label track IDs on a short clip
+W8 | SG5 | Wire sg5_attendance into run_pipeline.py
+W8 | SG5 | Restore the missing docs/ folder
+W8 | SG2 | Confirm the reconstructed configs match Week 5 intent
+W8 | SG5 | Confirm the reconstructed experiment configurations
+W8 | ALL | Rehearse the midterm demo
+
+## DONE (paste into the Done column, or skip - the work is already in main)
+W8 | SG1 | Lab 6: Haar vs YuNet vs SCRFD on real data
+W8 | SG1 | Lab 7: tiled inference vs full frame
+W8 | SG1 | Lab 8: Integration Gate 1
+W8 | SG2 | Lab 6: five-config comparison on our own faces
+W8 | SG2 | Lab 7: threshold sweep on 314 real classroom faces
+W8 | SG2 | Repair the Week 5 upload (integration issues 1-4)
+W8 | SG3 | Lab 6: verified identity map + real recognition
+W8 | SG3 | Lab 7: threshold calibration and face-size sweep
+W8 | SG3 | Lab 8: measured the enrolment domain gap
+W8 | SG4 | Labs 4-6: SORT and ByteTrack vs the IoU baseline
+W8 | SG4 | Labs 7-8: parameter robustness and Integration Gate 1
+W8 | SG5 | Repair the package so it runs (integration issue 8)
+W8 | SG5 | Labs 5-6: nine decision rules compared
+W8 | SG6 | Write check_integration.py and fix CI (issue 7)
+W8 | SG6 | CPU baselines and whole-system profile
+W8 | TEAM | Midterm reports for every sub-group
