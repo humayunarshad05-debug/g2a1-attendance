@@ -1,0 +1,7 @@
+{
+  "name": "selected_week5",
+  "landmark_source": "auto",
+  "align": true,
+  "normalize": "clahe",
+  "refine_passes": 2
+}

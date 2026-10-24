@@ -1,0 +1,6 @@
+{
+  "name": "A_baseline_crop_only",
+  "landmark_source": "none",
+  "align": false,
+  "normalize": "none"
+}

@@ -26,13 +26,58 @@ for sub in ["module_sg1", "module_sg2", "module_sg3", "module_sg4", "module_sg5"
     sys.path.insert(0, os.path.join(ROOT, sub))
 
 from detector import FaceDetector            # noqa: E402
-from quality_align import FaceQualityAligner  # noqa: E402
+from sg2_quality_align import FaceQualityAligner  # noqa: E402
 from recognizer import FaceRecognizer        # noqa: E402
 from tracker import IoUTracker               # noqa: E402
 from attendance import AttendanceDecider     # noqa: E402
 import validate as V                         # noqa: E402
 
 MOCK = os.path.join(ROOT, "interfaces", "mock")
+
+# ----------------------------------------------------------------- SG-2 adapter
+# SG-2's module uses its own field names ("bbox", "normalized_face") and a longer
+# list of reject reasons than the frozen V1 contract in interfaces/INTERFACES.md.
+# SG-6 translates here so neither side has to bend: the frozen contract (and
+# interfaces/validate.py) stays authoritative for the pipeline, while SG-2 keeps
+# the extra detail its own experiments need. Logged as integration issue 6.
+SG2_REASON_TO_V1 = {
+    "invalid_frame": "invalid_box",
+    "invalid_bbox": "invalid_box",
+    "low_detection_confidence": "invalid_box",
+    "too_small": "too_small",
+    "too_blurry": "blurry",
+    "low_contrast": "blurry",
+    "too_dark": "too_dark",
+    "too_bright": "too_bright",
+    "extreme_pose_yaw": "turned_away",
+    "extreme_roll": "turned_away",
+    "no_landmarks": "turned_away",
+}
+
+
+def as_sg2_detection(face):
+    """Frozen V1 face dict (SG-1) -> the input SG-2's module expects ('bbox', not 'box')."""
+    d = dict(face)
+    d["bbox"] = d.pop("box", None)
+    return d
+
+
+def sg2_to_v1(res):
+    """SG-2's native result -> the frozen V1 SG-2 output that validate_sg2() checks."""
+    reasons = res.get("reject_reasons") or []
+    v1_reason = None
+    if not res["accepted"]:
+        mapped = [SG2_REASON_TO_V1.get(r, "invalid_box") for r in reasons]
+        v1_reason = mapped[0] if mapped else "invalid_box"
+    details = dict(res.get("quality") or {})
+    details["sg2_reject_reasons"] = reasons          # full detail kept, nothing lost
+    details["alignment"] = res.get("alignment", {})
+    return {"face_id": res.get("face_id"),
+            "accepted": bool(res["accepted"]),
+            "reject_reason": v1_reason,
+            "quality_score": float(details.get("score") or 0.0),
+            "quality_details": details,
+            "aligned_face": res.get("normalized_face")}
 
 
 def frame_source(args):
@@ -61,11 +106,13 @@ def enroll_students(aligner, recognizer):
     info = json.load(open(os.path.join(MOCK, "enrollment", "enrollment.json")))
     for e in info:
         img = cv2.imread(os.path.join(MOCK, e["image"]))
-        res = aligner.process(img, {"face_id": 0, "box": e["box"], "landmarks": e["landmarks"]})
+        res = sg2_to_v1(aligner.process(
+            img, as_sg2_detection({"face_id": 0, "box": e["box"], "landmarks": e["landmarks"]})))
         if res["accepted"]:
             recognizer.enroll(e["student_id"], res["aligned_face"])
         else:
-            print(f"  WARNING: enrollment photo for {e['student_id']} rejected ({res['reject_reason']})")
+            print(f"  WARNING: enrollment photo for {e['student_id']} rejected "
+                  f"({res['reject_reason']}; SG-2 said {res['quality_details']['sg2_reject_reasons']})")
     return [e["student_id"] for e in info]
 
 
@@ -101,7 +148,7 @@ def main():
         for face in det["faces"]:
             n_faces += 1
             a = time.perf_counter()
-            q = aligner.process(frame, face)
+            q = sg2_to_v1(aligner.process(frame, as_sg2_detection(face), frame_id=frame_id))
             b = time.perf_counter()
             V.validate_sg2(q)
             sid, conf = None, 0.0

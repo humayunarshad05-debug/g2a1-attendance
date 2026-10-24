@@ -1,0 +1,6 @@
+{
+  "name": "D_sg1_landmarks_align",
+  "landmark_source": "input",
+  "align": true,
+  "normalize": "clahe"
+}

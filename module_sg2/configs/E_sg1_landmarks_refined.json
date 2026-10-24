@@ -1,0 +1,7 @@
+{
+  "name": "E_sg1_landmarks_refined",
+  "landmark_source": "auto",
+  "align": true,
+  "normalize": "clahe",
+  "refine_passes": 2
+}
