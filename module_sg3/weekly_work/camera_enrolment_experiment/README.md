@@ -76,9 +76,14 @@ genuine matches.
 | 0.60 (Lab 7 choice) | 44.1% | 0.1% |
 | 0.65 | 28.2% | 0.0% |
 
-**0.50 is the lowest threshold keeping false accepts at or below 5%**, and it keeps 70%
-of genuine matches. 0.55 is the conservative alternative: 0.7% false accepts for 57% of
-genuine matches, which SG-4's voting across hundreds of frames can comfortably absorb.
+**0.50 is the lowest threshold keeping false accepts at or below 5%** on *this* test.
+
+> **Superseded — do not use 0.50.** This sweep's "impostors" are other people already
+> *inside* the gallery, which is the easy case. A later experiment with proper held-out
+> people ([`../open_set_experiment/`](../open_set_experiment/README.md)) found real
+> strangers scoring 0.514 against enrolled students' 0.598, and **only 0.65 rejects all
+> of them**. Because attendance aggregates over hundreds of frames, a threshold with a
+> small but non-zero false-accept rate still marks strangers present. Use **0.65**.
 
 ## 4b. Built it for real — and found the limit
 
