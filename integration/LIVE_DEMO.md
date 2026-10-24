@@ -43,6 +43,19 @@ needing a gallery.
 | `p` | hide/show the roster panel |
 | `[` `]` | detect less / more often (watch the FPS change live) |
 
+## Processing a whole lecture
+
+```bash
+python3 integration/live_demo.py --video integration/myclassdata.mp4 \
+    --every 125 --gap_tolerance 120 \
+    --gallery module_sg3/week5_sface/galleries/camera.json \
+    --sg3_config module_sg3/week5_sface/configs/sface_camera_065.json --no_window
+```
+
+105,000 frames sampled one per 5 seconds, **70 minutes of lecture in about 3 minutes**.
+Seeking costs more than decoding, so the FPS figure drops - that is expected, and
+irrelevant when the job is a session report rather than a live view.
+
 ## The session log: who was here, and when
 
 Every run writes three files to `integration/output/`:
@@ -125,6 +138,9 @@ system most of its accuracy, so it is off by default.
 | `--sg2_config` | relaxed | SG-2's defaults accept 2.5% of real faces; the relaxed set accepts 45% |
 | `--min_frames`, `--min_duration` | 10, 1.0 | SG-5's evidence rule for Present |
 | `--realtime` | off | for video, skip frames to stay in sync with the wall clock |
+| `--every N` | 1 | sample every Nth video frame. `--every 125` walks a 70-minute lecture in ~3 minutes, one sample per 5 seconds — plenty for an attendance record |
+| `--start S` | 0 | seconds into the video. Omit it to start from the beginning |
+| `--gap_tolerance S` | 30 | a gap longer than this ends a spell. Raise it for a whole lecture, where students look away for minutes at a time |
 
 ## How much to trust the names
 

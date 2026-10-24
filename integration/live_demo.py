@@ -236,6 +236,11 @@ def main():
     src.add_argument("--video")
     src.add_argument("--camera", type=int)
     src.add_argument("--start", type=float, default=0.0, help="seconds into the video")
+    src.add_argument("--every", type=int, default=1,
+                     help="use every Nth video frame. A 70-minute lecture is 105,000 "
+                          "frames; --every 25 walks the whole thing in a couple of "
+                          "minutes, one sample per second of lecture, which is plenty "
+                          "for an attendance record")
     src.add_argument("--cam_width", type=int, default=1280)
     src.add_argument("--cam_height", type=int, default=720)
     sg = ap.add_argument_group("pipeline")
@@ -317,13 +322,17 @@ def main():
             break
         if not paused:
             t_frame = time.perf_counter()
+            if args.video and args.every > 1:
+                cap.set(cv2.CAP_PROP_POS_FRAMES,
+                        int(args.start * src_fps) + frame_idx * args.every)
             ok, frame = cap.read()
             if not ok:
                 break
             # --start seeks into the video, so the timestamp has to be offset by it:
             # without this every event is reported at 00:00 while the session clock
             # starts at --start, and no interval can ever accumulate any length.
-            stamp = (args.start + frame_idx / src_fps) if args.video else frame_idx / src_fps
+            stamp = (args.start + frame_idx * args.every / src_fps) if args.video \
+                else frame_idx / src_fps
 
             # ---------------------------------------------------- analysis frames
             if frame_idx % max(1, args.detect_every) == 0:
@@ -435,7 +444,8 @@ def main():
                         "tracks": len(last_tracks), "detect_every": args.detect_every,
                         "clock": clock}, show_panel)
             if total:
-                pw = int(args.display_width * frame_idx / total)
+                pw = int(args.display_width * min(1.0, (args.start * src_fps +
+                         frame_idx * args.every) / max(1, total)))
                 cv2.rectangle(canvas, (0, canvas.shape[0] - 4), (pw, canvas.shape[0]), GREEN, -1)
 
             if args.save:
@@ -486,7 +496,8 @@ def main():
     if not args.no_window:
         cv2.destroyAllWindows()
 
-    end_t = (args.start + frame_idx / src_fps) if args.video else frame_idx / src_fps  # noqa: E501
+    end_t = (args.start + frame_idx * args.every / src_fps) if args.video \
+        else frame_idx / src_fps
     out_dir = os.path.join(ROOT, "integration", "output")
     recs = session.finalize(end_t)
 
