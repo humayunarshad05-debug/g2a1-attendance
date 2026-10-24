@@ -3,11 +3,25 @@
 `integration/live_demo.py` runs every sub-group's module together on a video file or a
 camera and draws what each one is doing. It is the thing to show at the midterm.
 
+## First: build the gallery from your named folders
+
+`Class Dataset/` now has one folder per student (`Hamayun Arshad/`, `M Ibraheem/`, ...)
+with 1-4 photos inside. Turn that into a gallery once:
+
 ```bash
-# our lecture recording, from 20 minutes in
-python integration/live_demo.py \
-    --video "Class Dataset/CR # 29 - Tuesday 6 Oct 2026 - 1155 to 1305.mp4" \
-    --start 1200 --gallery module_sg3/week5_sface/galleries/verified.json
+python3 datasets/tools/build_named_gallery.py
+```
+
+22 students, 52 photos, averaged per person -> `module_sg3/week5_sface/galleries/class.json`.
+It also prints which students have only one usable photo, and which pairs sit closest
+together in embedding space (the ones most likely to be confused).
+
+## Then run it
+
+```bash
+# our lecture recording, from 10 minutes in
+python3 integration/live_demo.py --video integration/myclassdata.mp4 \
+    --start 600 --gallery module_sg3/week5_sface/galleries/class.json
 
 # live camera
 python integration/live_demo.py --camera 0 --gallery module_sg3/week5_sface/galleries/verified.json
@@ -28,6 +42,31 @@ needing a gallery.
 | `r` | reset attendance |
 | `p` | hide/show the roster panel |
 | `[` `]` | detect less / more often (watch the FPS change live) |
+
+## The session log: who was here, and when
+
+Every run writes three files to `integration/output/`:
+
+| File | What |
+|---|---|
+| `session.md` | readable report: arrived, left, spells, minutes, coverage, plus a minute-by-minute occupancy chart |
+| `session.csv` | the same table for a spreadsheet |
+| `session.json` | full detail including every interval `[start, end]` per student |
+| `attendance_live.json` | the frozen V1 Present/Absent record, unchanged |
+
+```
+| Student          | Status  | Arrived | Left  | Spells | Minutes | Coverage |
+| Fatima Tuz Zahra | Present | 10:00   | 10:35 | 1      | 0.6     | 99%      |
+| Abbas Rahman     | Present | 10:02   | 10:12 | 1      | 0.2     | 26%      |
+| Mahad            | Present | 10:11   | 10:35 | 1      | 0.4     | 68%      |
+```
+
+Times are mm:ss into the recording. **Spells** is how many separate times a student
+appears - someone who steps out and comes back has two. A spell ends when a student has
+not been recognised for `--gap_tolerance` seconds (default 30), because recognition is
+not continuous: faces turn away, SG-2 rejects frames, and each track is only
+re-recognised every couple of seconds. Appearances shorter than `--min_spell`
+(default 2 s) are dropped as noise.
 
 ## What you are looking at
 
@@ -86,6 +125,29 @@ system most of its accuracy, so it is off by default.
 | `--sg2_config` | relaxed | SG-2's defaults accept 2.5% of real faces; the relaxed set accepts 45% |
 | `--min_frames`, `--min_duration` | 10, 1.0 | SG-5's evidence rule for Present |
 | `--realtime` | off | for video, skip frames to stay in sync with the wall clock |
+
+## How much to trust the names
+
+Every run ends with a verdict, computed from the actual match scores against SG-3's
+measured reference (a genuine match scores 0.68-0.86, two *different* people ~0.24):
+
+```
+--- how much to trust these names ---
+  UNRELIABLE - do not use this as an attendance record
+  mean match 0.325, close to the ~0.24 that two DIFFERENT people score.
+  99 of 305 recognition attempts returned a name (32%)
+```
+
+This is the current state with portrait enrolment, and it is deliberately loud: a
+system that quietly reports unreliable identities as an attendance record produces
+exactly the false Present the project forbids. The same verdict is written into
+`session.md`.
+
+The named gallery *did* help - mean match against the gallery rose from 0.237 (7
+pseudonymous students, one photo each) to 0.336 (22 students, up to 4 photos averaged).
+It is still far short of the genuine range. The fix is integration issue 10: enrol
+3-5 crops per student **through the classroom camera**, then run this again and watch
+the verdict change.
 
 ## What this demo honestly shows
 

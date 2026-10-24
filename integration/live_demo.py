@@ -60,10 +60,11 @@ from detector import FaceDetector                      # noqa: E402
 from sg2_quality_align import FaceQualityAligner       # noqa: E402
 from tracker import IoUTracker, SortTracker            # noqa: E402
 from attendance import AttendanceDecider               # noqa: E402
+from session_log import SessionLog, hhmmss             # noqa: E402
 
 GREEN, YELLOW, GREY, RED, WHITE, BLACK = ((80, 220, 80), (60, 215, 240), (170, 170, 170),
                                           (70, 70, 220), (255, 255, 255), (0, 0, 0))
-PANEL_W = 330
+PANEL_W = 395
 
 
 # --------------------------------------------------------------------------- SG-2/V1
@@ -174,20 +175,39 @@ def draw_panel(canvas, x0, records, stats, info, show_panel):
     cv2.line(canvas, (x0 + 12, y), (canvas.shape[1] - 12, y), (70, 70, 70), 1)
 
     if show_panel:
-        y += 20
-        for r in records[:16]:
-            ok = r["status"] == "Present"
-            cv2.putText(canvas, f"{r['student_id']:<8}", (x0 + 12, y),
-                        cv2.FONT_HERSHEY_SIMPLEX, 0.42, WHITE if ok else GREY, 1, cv2.LINE_AA)
-            cv2.putText(canvas, r["status"], (x0 + 95, y),
-                        cv2.FONT_HERSHEY_SIMPLEX, 0.42, GREEN if ok else GREY, 1, cv2.LINE_AA)
-            cv2.putText(canvas, f"{r['confident_frames']}f", (x0 + 180, y),
+        y += 16
+        cv2.putText(canvas, "who           in     out    mins", (x0 + 12, y),
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.34, (120, 120, 120), 1, cv2.LINE_AA)
+        y += 15
+        # seen students first, in arrival order - the ones nobody has seen are the
+        # boring tail and get collapsed into a count
+        seen = sorted([r for r in records if r["status"] == "Present"],
+                      key=lambda r: r["first_seen"])
+        unseen = [r for r in records if r["status"] != "Present"]
+        for r in seen[:18]:
+            here = r["still_in_room"]
+            name = r["student_id"]
+            name = name if len(name) <= 15 else name[:14] + "."
+            cv2.putText(canvas, name, (x0 + 12, y), cv2.FONT_HERSHEY_SIMPLEX, 0.38,
+                        WHITE if here else GREY, 1, cv2.LINE_AA)
+            cv2.putText(canvas, r["arrived"], (x0 + 150, y), cv2.FONT_HERSHEY_SIMPLEX,
+                        0.38, GREEN if here else GREY, 1, cv2.LINE_AA)
+            cv2.putText(canvas, "now" if here else r["left"], (x0 + 215, y),
+                        cv2.FONT_HERSHEY_SIMPLEX, 0.38, GREEN if here else YELLOW, 1, cv2.LINE_AA)
+            cv2.putText(canvas, f"{r['total_minutes']:.1f}", (x0 + 285, y),
                         cv2.FONT_HERSHEY_SIMPLEX, 0.38, GREY, 1, cv2.LINE_AA)
-            y += 19
-        if len(records) > 16:
-            cv2.putText(canvas, f"... +{len(records) - 16} more", (x0 + 12, y),
-                        cv2.FONT_HERSHEY_SIMPLEX, 0.38, GREY, 1, cv2.LINE_AA)
-            y += 19
+            if r["spells"] > 1:
+                cv2.putText(canvas, f"x{r['spells']}", (x0 + 335, y),
+                            cv2.FONT_HERSHEY_SIMPLEX, 0.34, YELLOW, 1, cv2.LINE_AA)
+            y += 18
+        if len(seen) > 18:
+            cv2.putText(canvas, f"... +{len(seen) - 18} more present", (x0 + 12, y),
+                        cv2.FONT_HERSHEY_SIMPLEX, 0.36, GREY, 1, cv2.LINE_AA)
+            y += 18
+        if unseen:
+            cv2.putText(canvas, f"{len(unseen)} enrolled, not seen yet", (x0 + 12, y),
+                        cv2.FONT_HERSHEY_SIMPLEX, 0.36, (110, 110, 110), 1, cv2.LINE_AA)
+            y += 18
 
     y = h - 182
     cv2.line(canvas, (x0 + 12, y), (canvas.shape[1] - 12, y), (70, 70, 70), 1)
@@ -235,6 +255,17 @@ def main():
     sg.add_argument("--tracker", default="iou", choices=["iou", "sort", "byte"])
     sg.add_argument("--min_frames", type=int, default=10, help="SG-5: confident frames for Present")
     sg.add_argument("--min_duration", type=float, default=1.0, help="SG-5: seconds of evidence")
+    sg.add_argument("--gap_tolerance", type=float, default=30.0,
+                    help="SG-5 session log: a gap longer than this ends a spell (seconds)")
+    sg.add_argument("--min_spell", type=float, default=2.0,
+                    help="SG-5 session log: ignore appearances shorter than this (seconds)")
+    sg.add_argument("--vote_unknown", action="store_true",
+                    help="also feed SG-3's UNKNOWN results to the tracker as votes "
+                         "(off: 'I don't know' is not evidence about identity)")
+    sg.add_argument("--min_conf", type=float, default=0.0,
+                    help="extra confidence gate on top of SG-3's own threshold. 0 means "
+                         "'trust SG-3': it already returns UNKNOWN below the threshold in "
+                         "its config, so re-gating here just hides matches it accepted")
     out = ap.add_argument_group("output")
     out.add_argument("--display_width", type=int, default=1280)
     out.add_argument("--save", default=None, help="write the annotated view to this .mp4")
@@ -256,6 +287,10 @@ def main():
                "byte": lambda: SortTracker(max_missed=15, byte_two_stage=True)}[args.tracker]()
     decider = AttendanceDecider(enrolled, min_confident_frames=args.min_frames,
                                 min_duration_s=args.min_duration)
+    # The session log is what answers "who was here, from when until when".
+    session = SessionLog(enrolled, min_identity_conf=args.min_conf,
+                         gap_tolerance_s=args.gap_tolerance, min_spell_s=args.min_spell,
+                         session_start=args.start if args.video else 0.0)
 
     source_name = os.path.basename(args.video) if args.video else f"camera {args.camera}"
     print(f"source     : {source_name}  ({src_fps:.1f} fps"
@@ -272,6 +307,8 @@ def main():
     reject_by_track = {}
     recognised_at = {}
     frame_idx = n_faces = n_accepted = 0
+    n_recognitions = n_named = 0
+    match_scores = []
     show_panel, paused = True, False
     wall0 = time.perf_counter()
 
@@ -283,7 +320,10 @@ def main():
             ok, frame = cap.read()
             if not ok:
                 break
-            stamp = frame_idx / src_fps
+            # --start seeks into the video, so the timestamp has to be offset by it:
+            # without this every event is reported at 00:00 while the session clock
+            # starts at --start, and no interval can ever accumulate any length.
+            stamp = (args.start + frame_idx / src_fps) if args.video else frame_idx / src_fps
 
             # ---------------------------------------------------- analysis frames
             if frame_idx % max(1, args.detect_every) == 0:
@@ -322,9 +362,25 @@ def main():
                         if not due:
                             continue
                         res = recognizer.process(f["face_id"], accepted[f["face_id"]])
-                        tracker.add_identity(tid, res["student_id"], res["confidence"])
                         recognised_at[tid] = stamp
+                        # UNKNOWN means "SG-3 could not identify this face" - that is the
+                        # ABSENCE of evidence, not evidence of an identity, and it must not
+                        # be allowed to outvote the times SG-3 did recognise someone. With
+                        # recognition throttled to once per track per few seconds, a track
+                        # collects far more UNKNOWNs than names; counting them as votes
+                        # made every track come out UNKNOWN even when a real match existed.
+                        # The tracker already reports UNKNOWN when a track has no votes.
+                        if res["student_id"] != "UNKNOWN" or args.vote_unknown:
+                            tracker.add_identity(tid, res["student_id"], res["confidence"])
+                            n_named += res["student_id"] != "UNKNOWN"
+                        n_recognitions += 1
+                        match_scores.append(res["confidence"])
                     stats.add("recognise", time.perf_counter() - t0)
+                    if os.environ.get("LIVE_DEBUG") and frame_idx % 50 == 0:
+                        named_tracks = sum(1 for t in tracks if t["student_id"] not in (None, "UNKNOWN"))
+                        print(f"[dbg] f{frame_idx} faces={len(det['faces'])} accepted={len(accepted)} "
+                              f"recognitions={n_recognitions} named_votes={n_named} "
+                              f"tracks={len(tracks)} named_tracks={named_tracks}")
                     # The votes we just added change each track's accumulated identity,
                     # and `tracks` was built before them. Recompute it from the tracker's
                     # own voting rule rather than waiting a frame to show the name.
@@ -335,6 +391,7 @@ def main():
 
                 t0 = time.perf_counter()
                 decider.process(tracks)
+                session.update(tracks, stamp)
                 stats.add("decide", time.perf_counter() - t0)
 
                 # Attach each rejection to the TRACK it belongs to, so the drawing can
@@ -349,7 +406,7 @@ def main():
                 last_faces, last_tracks, last_reject = det["faces"], tracks, reject_by_track
             # between analysis frames we simply redraw: in a lecture nothing has moved
 
-            records = decider.finalize()
+            records = session.records(stamp)
             present_ids = {r["student_id"] for r in records if r["status"] == "Present"}
 
             # ------------------------------------------------------------- drawing
@@ -429,20 +486,64 @@ def main():
     if not args.no_window:
         cv2.destroyAllWindows()
 
-    records = decider.finalize()
-    print(f"\n=== ATTENDANCE after {frame_idx} frames ===")
-    for r in records:
-        print(f"  {r['student_id']:<8} {r['status']:<8} "
-              f"({r['confident_frames']} confident frames, tracks {r['evidence_track_ids']})")
-    print(f"  unknown tracks: {len(decider.unknown_tracks)}")
+    end_t = (args.start + frame_idx / src_fps) if args.video else frame_idx / src_fps  # noqa: E501
+    out_dir = os.path.join(ROOT, "integration", "output")
+    recs = session.finalize(end_t)
+
+    # Names are only worth as much as the scores behind them. SG-3 measured, on real
+    # faces, that a genuine match scores 0.68-0.86 and two DIFFERENT people score about
+    # 0.24. If our matches sit near the bottom of that span they are not identifications,
+    # they are coin flips with names attached - and an attendance system that quietly
+    # reports those has produced exactly the false Present the project forbids.
+    mean_match = sum(match_scores) / len(match_scores) if match_scores else 0.0
+    named_scores = [c for c in match_scores if c > 0]
+    if not match_scores:
+        verdict, detail = "no recognition ran", "No gallery, or no face was ever accepted by SG-2."
+    elif mean_match >= 0.60:
+        verdict = "GOOD - matches are in the range SG-3 measured for genuine pairs"
+        detail = f"mean match {mean_match:.3f}, reference: genuine 0.68-0.86, strangers ~0.24."
+    elif mean_match >= 0.45:
+        verdict = "WEAK - treat every name as provisional"
+        detail = (f"mean match {mean_match:.3f}, below the 0.68-0.86 SG-3 measured for genuine "
+                  f"pairs. Some of these names will be wrong.")
+    else:
+        verdict = "UNRELIABLE - do not use this as an attendance record"
+        detail = (f"mean match {mean_match:.3f}, close to the ~0.24 that two DIFFERENT people "
+                  f"score. The system is matching on noise: the enrolment photographs are "
+                  f"portraits and these are small CCTV crops (integration issue 10). Re-enrol "
+                  f"3-5 crops per student THROUGH the classroom camera and run this again.")
+    reliability = {"verdict": verdict, "detail": detail, "mean_match": round(mean_match, 3),
+                   "recognitions": n_recognitions, "named": n_named,
+                   "named_share": round(n_named / max(1, n_recognitions), 3)}
+    session.write(out_dir, end_time=end_t, basename="session", reliability=reliability)
+
+    seen = sorted([r for r in recs if r["status"] == "Present"], key=lambda r: r["first_seen"])
+    print(f"\n=== SESSION {hhmmss(session.session_start)} - {hhmmss(end_t)} "
+          f"({(end_t - session.session_start) / 60:.1f} min, {frame_idx} frames) ===")
+    print(f"{len(seen)} of {len(recs)} enrolled students were seen\n")
+    if seen:
+        print(f"  {'student':<22} {'arrived':>7} {'left':>8} {'spells':>6} {'minutes':>8} {'coverage':>8}")
+        for r in seen:
+            print(f"  {r['student_id']:<22} {r['arrived']:>7} {r['left']:>8} "
+                  f"{r['spells']:>6} {r['total_minutes']:>8.1f} {r['coverage']:>7.0%}")
+    missing = [r["student_id"] for r in recs if r["status"] != "Present"]
+    if missing:
+        print(f"\n  not seen: {', '.join(missing[:12])}"
+              f"{' ...' if len(missing) > 12 else ''}")
+    print(f"\n  unrecognised tracks: {len(session.unknown_tracks)}")
+    print(f"\n--- how much to trust these names ---")
+    print(f"  {verdict}")
+    print(f"  {detail}")
+    print(f"  {n_named} of {n_recognitions} recognition attempts returned a name "
+          f"({100 * n_named / max(1, n_recognitions):.0f}%)")
     print(f"\n{stats.fps():.1f} FPS  |  " +
           "  ".join(f"{k} {stats.ms(k):.1f}ms" for k in
                     ("detect", "align", "recognise", "track", "decide")))
-    out_dir = os.path.join(ROOT, "integration", "output")
-    os.makedirs(out_dir, exist_ok=True)
+    # the frozen V1 record stays too, so run_pipeline and SG-5's contract still line up
     with open(os.path.join(out_dir, "attendance_live.json"), "w") as fh:
-        json.dump(records, fh, indent=1)
-    print("saved integration/output/attendance_live.json")
+        json.dump(decider.finalize(), fh, indent=1)
+    print("\nwrote integration/output/session.json  session.csv  session.md")
+    print("      integration/output/attendance_live.json  (frozen V1 record)")
 
 
 if __name__ == "__main__":
