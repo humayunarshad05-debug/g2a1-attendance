@@ -122,6 +122,16 @@ Section 5, and `weekly_work/`.
    could not separate.
 7. **No Jetson numbers.** 7 ms per face is a laptop CPU.
 
+## 5b. Update: camera enrolment has now been tested, and it works
+The recommendation in section 6 is no longer a guess. Enrolling from the classroom
+camera instead of phone portraits gives **genuine 0.555 vs impostor 0.331 and 74.4%
+rank-1**, while the portrait gallery's *best* match (0.329) sits at the level of a
+deliberately *wrong* match. Stable across 5-, 15-, 20- and 35-minute separations.
+
+**The threshold must move from 0.60 to 0.50** for a camera-enrolled gallery: 0.60 would
+discard 56% of genuine matches. Full write-up and the threshold sweep:
+[`weekly_work/camera_enrolment_experiment/`](weekly_work/camera_enrolment_experiment/README.md).
+
 ## 6. What SG-3 needs from the rest of the team
 | From | What | Why it blocks us |
 |---|---|---|
