@@ -80,10 +80,51 @@ genuine matches.
 of genuine matches. 0.55 is the conservative alternative: 0.7% false accepts for 57% of
 genuine matches, which SG-4's voting across hundreds of frames can comfortably absorb.
 
+## 4b. Built it for real — and found the limit
+
+`datasets/tools/build_camera_gallery.py` enrols from the camera for real: it samples a
+window of the lecture, clusters by seat, keeps seats with enough good crops (SG-2 held
+**strict** here, because enrolment wants the best crops, not all of them), averages the
+embeddings, and writes a **label sheet** so a human can put names to `SEAT_01 ...` in
+one pass. From minutes 10-13 it enrolled **11 seats from 128 crops**.
+
+Tested on minutes 20-35, well outside the enrolment window:
+
+| | portrait gallery | camera gallery |
+|---|---|---|
+| crops at **enrolled** seats, mean top score | 0.313 | **0.603** |
+| rank-1 (correct seat) | — | **76.5%** |
+
+That is the fix working: for someone who is enrolled from the camera, the score nearly
+doubles and three quarters of matches land on the right person.
+
+**But open-set rejection is still weak, and this is the part not to skip.** Only 11 of
+the ~30 people in the room were enrolled, so 107 of the 209 crops are of people who are
+**not in the gallery at all** and should come back UNKNOWN. They don't:
+
+| Threshold | enrolled accepted | **strangers wrongly accepted** |
+|---|---|---|
+| 0.363 | 99.0% | **90.7%** |
+| 0.45 | 95.1% | **55.1%** |
+| 0.50 | 91.2% | **38.3%** |
+| 0.55 | 70.6% | 19.6% |
+| 0.60 | 45.1% | 9.3% |
+
+A non-enrolled person's best match averages **0.475** — far above the 0.331 that a wrong
+match inside the gallery scores. Real different people, in the same room through the
+same camera, are much harder to reject than the earlier within-gallery impostor test
+suggested.
+
+Two things follow. First, **enrol everyone**: most of these false accepts exist because
+the right answer was not in the gallery to be found. Second, **the threshold still has
+to be calibrated against a roster**, because no setting in that table is simultaneously
+safe and useful while a third of the room is unenrolled.
+
 ## 5. What follows
-1. **Re-enrol from the camera.** Record one lecture, cut 3-5 crops per student from it,
-   and build the gallery from those instead of the phone portraits. The tooling exists:
-   `datasets/tools/build_named_gallery.py` takes any folder-per-student layout.
+1. **Re-enrol from the camera, for EVERY student.** `datasets/tools/build_camera_gallery.py`
+   does the work and produces a label sheet; naming 30 seats is a two-minute job. Partial
+   enrolment is worse than it looks - section 4b shows unenrolled people being handed
+   names at any usable threshold.
 2. **Re-calibrate the threshold to ~0.50**, not 0.60, and re-run the Lab 7 sweep on
    camera-enrolled data.
 3. **Keep the portraits** for the roster and for human verification — they are still how
