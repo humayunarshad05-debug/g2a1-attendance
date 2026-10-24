@@ -1,0 +1,58 @@
+[
+  {
+    "status": "UNKNOWN",
+    "student_id": null,
+    "score": 0.5741575681401881,
+    "metric": "cosine",
+    "threshold": 0.6,
+    "reason": "below_operating_point",
+    "inference_version": "1.0.0",
+    "sample": "probes/S03_48px.png",
+    "truth": "S03",
+    "condition": "size_48px",
+    "latency_ms": 6.505290999999969,
+    "sha256": "81bba5efcc7e5ec1442bbb05ff68dfe38794e69be947052c767c8e4654b450f8"
+  },
+  {
+    "status": "UNKNOWN",
+    "student_id": null,
+    "score": 0.5487491939144858,
+    "metric": "cosine",
+    "threshold": 0.6,
+    "reason": "below_operating_point",
+    "inference_version": "1.0.0",
+    "sample": "probes/S03_32px.png",
+    "truth": "S03",
+    "condition": "size_32px",
+    "latency_ms": 7.605542000000076,
+    "sha256": "6bdacd181bff1f9244c6f54694d8642f63131b78301b58efa398fe0cff3a1151"
+  },
+  {
+    "status": "UNKNOWN",
+    "student_id": null,
+    "score": 0.5873883023116363,
+    "metric": "cosine",
+    "threshold": 0.6,
+    "reason": "below_operating_point",
+    "inference_version": "1.0.0",
+    "sample": "probes/S07_112px.png",
+    "truth": "S07",
+    "condition": "size_112px",
+    "latency_ms": 6.91391600000002,
+    "sha256": "4789ce9187f916103dc5a8251225f9764c7f36c5074a137e31231cba62a9df87"
+  },
+  {
+    "status": "UNKNOWN",
+    "student_id": null,
+    "score": 0.5863167742686951,
+    "metric": "cosine",
+    "threshold": 0.6,
+    "reason": "below_operating_point",
+    "inference_version": "1.0.0",
+    "sample": "probes/S07_32px.png",
+    "truth": "S07",
+    "condition": "size_32px",
+    "latency_ms": 6.603833000000003,
+    "sha256": "ad766c9874c89c861375ddd673e21a3d91abac7b13a440a4bffc0783cb647be1"
+  }
+]

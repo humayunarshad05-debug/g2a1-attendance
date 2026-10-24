@@ -1,4 +1,5 @@
 """Measure student-session decisions and select a Week 6 candidate using development data."""
+from __future__ import annotations
 # CHANGE NOTES (2026-10-05): Measured student-session outcomes (line 55); Development-only candidate selection and LF-stable reports (line 189).
 
 import csv
@@ -9,7 +10,7 @@ import time
 from typing import Any
 
 from .engine import AttendanceEngine
-from .io import load_config, load_observations, load_roster, load_session, read_json, write_json
+from .io import load_config, load_observations, load_roster, load_session, read_json, write_json, write_text_lf
 from .models import InputError
 from .synthetic import sha256
 
@@ -183,7 +184,7 @@ def write_report(path: Path, summary: dict[str, Any]) -> None:
               "## Reproduction", "", "```text", "python -m sg5_attendance evaluate", "```", "",
               f"Dataset manifest SHA-256: `{summary['dataset_manifest_sha256']}`.",
               "See metrics.json for all counts/configurations/case errors and metrics.csv for a spreadsheet-friendly table."]
-    path.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    write_text_lf(path, "\n".join(lines) + "\n")
 
 
 def run_experiments(data_directory: Path, configuration_directory: Path, output: Path) -> dict[str, Any]:

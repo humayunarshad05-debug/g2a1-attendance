@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-10-24T13:49:25",
+  "machine": "arm64",
+  "os": "macOS-27.0.1-arm64-arm-64bit",
+  "python": "3.9.6",
+  "opencv": "4.14.0",
+  "opencv_cuda_build": "NO",
+  "cuda_devices_visible": 0,
+  "jetson_l4t_release": null,
+  "jetson_model": null,
+  "nvpmodel": null
+}

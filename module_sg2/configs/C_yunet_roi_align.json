@@ -1,0 +1,6 @@
+{
+  "name": "C_yunet_roi_align",
+  "landmark_source": "yunet_roi",
+  "align": true,
+  "normalize": "clahe"
+}

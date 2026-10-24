@@ -1,4 +1,5 @@
 """Read module inputs and serialize records separately from decision logic."""
+from __future__ import annotations
 # CHANGE NOTES (2026-10-05): Strict input loading (line 32); Separate LF-stable record serialization (line 61).
 
 import csv
@@ -20,9 +21,19 @@ def read_json(path: Path) -> Any:
         raise InputError(f"Invalid JSON in {path}: {error}") from error
 
 
+def write_text_lf(path: Path, text: str) -> None:
+    """Write text with explicit LF endings on every Python we run on.
+
+    Path.write_text() only grew a newline= argument in 3.10; open() takes it
+    everywhere. Keeping LF explicit is what makes the dataset hashes reproducible
+    when the module is cloned on Windows."""
+    with path.open("w", encoding="utf-8", newline="\n") as stream:
+        stream.write(text)
+
+
 def write_json(path: Path, data: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, indent=2, ensure_ascii=True, allow_nan=False) + "\n", encoding="utf-8", newline="\n")
+    write_text_lf(path, json.dumps(data, indent=2, ensure_ascii=True, allow_nan=False) + "\n")
 
 
 def load_config(path: Path) -> RuleConfig:

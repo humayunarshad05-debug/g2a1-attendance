@@ -1,0 +1,7 @@
+{
+  "name": "count_n5_strict",
+  "rule": "count",
+  "minimum_observations": 5,
+  "confidence_threshold": 0.85,
+  "minimum_mean_confidence": 0.85
+}

@@ -16,3 +16,16 @@ datasets/raw/
 module_sg2/demo_output/
 .DS_Store
 .DS_Store
+
+# real student data: faces and recordings never go in git
+Class Dataset/
+*.HEIC
+*.heic
+*.mov
+*.MOV
+datasets/raw/
+module_sg2/test_data/
+module_sg2/models/
+module_sg2/results/
+module_sg3/week5_sface/galleries/
+module_sg3/week5_sface/data/private/

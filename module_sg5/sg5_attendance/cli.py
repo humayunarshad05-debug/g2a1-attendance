@@ -1,4 +1,5 @@
 """Portable command-line demonstrations, replay, generation, and Week 5 evaluation."""
+from __future__ import annotations
 # CHANGE NOTES (2026-10-05): Portable replay outputs (line 17); Runnable commands (line 39).
 
 import argparse

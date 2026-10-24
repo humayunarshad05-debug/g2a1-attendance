@@ -9,7 +9,7 @@
     "inference_version": "1.0.0",
     "sample": "wrong_identity",
     "truth": "S001",
-    "latency_ms": 0.004599976819008589
+    "latency_ms": 0.004083000000001946
   },
   {
     "status": "KNOWN",
@@ -21,6 +21,6 @@
     "inference_version": "1.0.0",
     "sample": "near_unknown",
     "truth": "UNKNOWN",
-    "latency_ms": 0.0044000043999403715
+    "latency_ms": 0.006583999999996981
   }
 ]

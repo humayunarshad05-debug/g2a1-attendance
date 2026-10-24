@@ -1,0 +1,9 @@
+{
+  "name": "sg2_relaxed_for_classroom",
+  "_why": "SG-2's defaults were tuned on 14 frontal portrait photos. In our lecture recording every face is 23-65 px and most are turned away from an overhead camera, so the defaults reject 97% of what SG-1 finds. These values are an SG-1 PROPOSAL to SG-2, not a decision: min_face_size follows the measured face sizes (datasets/README.md), max_yaw_dev is relaxed because an overhead camera sees nobody straight on.",
+  "min_face_size": 22,
+  "max_yaw_dev": 0.45,
+  "max_abs_roll": 75.0,
+  "min_blur": 25.0,
+  "min_contrast": 12.0
+}

@@ -1,4 +1,5 @@
 """Validate the proposed V1 observation contract and attendance-rule configuration."""
+from __future__ import annotations
 # CHANGE NOTES (2026-10-05): Observation validation (line 28); Decision configuration (line 65).
 
 from dataclasses import asdict, dataclass

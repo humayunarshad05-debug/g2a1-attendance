@@ -12,10 +12,10 @@
     "unknown_rejection_rate": 1.0,
     "known_identification_rate": 0.5,
     "quality_rejected_count": 0,
-    "mean_latency_ms": 0.009866659335481623,
-    "p50_latency_ms": 0.0073499977588653564,
-    "p95_latency_ms": 0.02269999822601676,
-    "serial_faces_per_second": 101351.42665804696
+    "mean_latency_ms": 0.005000333333333533,
+    "p50_latency_ms": 0.004271000000000136,
+    "p95_latency_ms": 0.008666999999996927,
+    "serial_faces_per_second": 199986.66755548833
   },
   "metadata": {
     "evidence": "SYNTHETIC MATCHER ONLY - not face model or Jetson benchmark",
@@ -24,8 +24,8 @@
     "timing_scope": "3D mock gallery matching only"
   },
   "environment": {
-    "platform": "Windows-11-10.0.26200-SP0",
-    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "python": "3.9.6 (default, Aug 25 2026, 21:26:21) \n[Clang 21.0.0 (clang-2100.3.34.2)]",
     "rss_mb_at_end": null
   }
 }

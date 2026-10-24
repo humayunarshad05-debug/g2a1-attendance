@@ -1,0 +1,3 @@
+{"confidence": 0.913277, "is_fresh": true, "observation_id": "O00001", "quality_valid": true, "schema_version": "1.0", "session_id": "development-short_visit-101", "student_id": "S001", "timestamp_seconds": 0.0, "track_id": "T1"}
+{"confidence": 0.936392, "is_fresh": true, "observation_id": "O00002", "quality_valid": true, "schema_version": "1.0", "session_id": "development-short_visit-101", "student_id": "S001", "timestamp_seconds": 0.4, "track_id": "T1"}
+{"confidence": 0.935154, "is_fresh": true, "observation_id": "O00003", "quality_valid": true, "schema_version": "1.0", "session_id": "development-short_visit-101", "student_id": "S001", "timestamp_seconds": 0.8, "track_id": "T1"}

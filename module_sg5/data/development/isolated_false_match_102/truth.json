@@ -1,0 +1,12 @@
+{
+  "present_student_ids": [
+    "S001"
+  ],
+  "first_true_observation_seconds": {
+    "S001": 0.0
+  },
+  "scenario": "isolated_false_match",
+  "seed": 102,
+  "split": "development",
+  "label_source": "hand-defined synthetic scenario"
+}

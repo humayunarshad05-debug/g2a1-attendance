@@ -1,0 +1,12 @@
+{
+  "present_student_ids": [
+    "S001"
+  ],
+  "first_true_observation_seconds": {
+    "S001": 0.0
+  },
+  "scenario": "occlusion_reentry",
+  "seed": 103,
+  "split": "development",
+  "label_source": "hand-defined synthetic scenario"
+}

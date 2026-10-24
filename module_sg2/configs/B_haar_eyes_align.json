@@ -1,0 +1,6 @@
+{
+  "name": "B_haar_eyes_align",
+  "landmark_source": "haar_eyes",
+  "align": true,
+  "normalize": "clahe"
+}

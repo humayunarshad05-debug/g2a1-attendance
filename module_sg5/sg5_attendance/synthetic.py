@@ -1,4 +1,5 @@
 """Generate deterministic, labelled synthetic attendance sessions without face images."""
+from __future__ import annotations
 # CHANGE NOTES (2026-10-05): Labelled scenario families (line 23); LF-stable reproducible corpus and hashes (line 133).
 
 import hashlib
@@ -7,7 +8,7 @@ from pathlib import Path
 import random
 from typing import Any
 
-from .io import write_json
+from .io import write_json, write_text_lf
 
 ROSTER = [f"S{number:03d}" for number in range(1, 7)]
 SCENARIOS = (
@@ -143,8 +144,9 @@ def generate_dataset(directory: Path) -> dict[str, Any]:
                 write_json(case_directory / "session.json", case["session"])
                 write_json(case_directory / "truth.json", case["truth"])
                 observations_path = case_directory / "observations.jsonl"
-                observations_path.write_text("".join(json.dumps(item, sort_keys=True, allow_nan=False) + "\n"
-                                                     for item in case["observations"]), encoding="utf-8", newline="\n")
+                write_text_lf(observations_path,
+                              "".join(json.dumps(item, sort_keys=True, allow_nan=False) + "\n"
+                                      for item in case["observations"]))
                 relative = case_directory.relative_to(directory).as_posix()
                 cases.append({"path": relative, "split": split, "scenario": scenario, "seed": seed,
                               "observation_count": len(case["observations"]),
