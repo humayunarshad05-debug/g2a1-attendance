@@ -114,9 +114,19 @@ def open_source(args):
             cap.set(cv2.CAP_PROP_FRAME_WIDTH, args.cam_width)
             cap.set(cv2.CAP_PROP_FRAME_HEIGHT, args.cam_height)
         return cap, cap.get(cv2.CAP_PROP_FPS) or 30.0, 0
+    if not os.path.exists(args.video):
+        # Easily the most common mistake: the path is relative to where you RUN the
+        # command, not to the script. Say which files we can actually see.
+        import glob
+        near = sorted(glob.glob("*.mp4") + glob.glob("*/*.mp4") + glob.glob("*/*/*.mp4"))[:8]
+        found = ("\n  videos I can see from here:\n    " + "\n    ".join(near)) if near else ""
+        raise SystemExit(f"no such file: {args.video}\n"
+                         f"  (paths are relative to where you run the command, "
+                         f"which is {os.getcwd()}){found}")
     cap = cv2.VideoCapture(args.video)
     if not cap.isOpened():
-        raise SystemExit(f"could not open {args.video}")
+        raise SystemExit(f"{args.video} exists but OpenCV cannot decode it "
+                         f"- is it a complete, valid video file?")
     fps = cap.get(cv2.CAP_PROP_FPS) or 25.0
     total = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
     if args.start:
