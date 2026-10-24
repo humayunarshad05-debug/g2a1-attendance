@@ -25,7 +25,10 @@ Class Dataset/
 *.MOV
 datasets/raw/
 module_sg2/test_data/
+module_sg2/test_data*.zip
 module_sg2/models/
 module_sg2/results/
+# archives of anything above are still faces - match them wherever they land
+*.zip
 module_sg3/week5_sface/galleries/
 module_sg3/week5_sface/data/private/
