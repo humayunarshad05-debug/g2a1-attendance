@@ -47,6 +47,24 @@ class IoUTracker:
             return UNKNOWN, round(min(1.0, conf), 3)
         return best, round(min(1.0, conf), 3)
 
+
+    def add_identity(self, track_id, student_id, confidence):
+        """Record one recognition vote for an existing track, after the fact.
+
+        Normally identity arrives with the detection, but a real-time system cannot
+        afford to recognise every face in every frame: SG-3 costs ~7 ms per face and
+        there are ~27 faces per frame. The point of tracking (see this module's header)
+        is that a face only has to be recognised ONCE per track and the identity then
+        rides along. So the live pipeline tracks first - which is what hands out the
+        track ids - and feeds votes back in for the few faces it chose to recognise.
+        Returns False if the track has already gone."""
+        tr = self.tracks.get(track_id)
+        if tr is None:
+            return False
+        tr["votes"].setdefault(student_id, []).append(float(confidence))
+        tr["n_obs"] += 1
+        return True
+
     def process(self, frame_id, timestamp, detections):
         # 1. greedy matching: highest-overlap pairs first
         pairs = []
@@ -199,6 +217,24 @@ class SortTracker:
         rows, cols = linear_sum_assignment(cost)
         return {int(r): track_ids[int(c)] for r, c in zip(rows, cols)
                 if 1.0 - cost[r, c] >= self.iou_threshold}
+
+
+    def add_identity(self, track_id, student_id, confidence):
+        """Record one recognition vote for an existing track, after the fact.
+
+        Normally identity arrives with the detection, but a real-time system cannot
+        afford to recognise every face in every frame: SG-3 costs ~7 ms per face and
+        there are ~27 faces per frame. The point of tracking (see this module's header)
+        is that a face only has to be recognised ONCE per track and the identity then
+        rides along. So the live pipeline tracks first - which is what hands out the
+        track ids - and feeds votes back in for the few faces it chose to recognise.
+        Returns False if the track has already gone."""
+        tr = self.tracks.get(track_id)
+        if tr is None:
+            return False
+        tr["votes"].setdefault(student_id, []).append(float(confidence))
+        tr["n_obs"] += 1
+        return True
 
     def process(self, frame_id, timestamp, detections):
         predicted = {tid: tr["kf"].predict() for tid, tr in self.tracks.items()}

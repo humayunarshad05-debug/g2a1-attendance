@@ -30,7 +30,22 @@ python3 embedded_sg6/check_integration.py   # 9/9 - the same check CI runs on ev
 Each pair has its own `module_sgN/WEEK8_MIDTERM.md` with a timed script and a
 "be ready to explain" list.
 
-## The whole system on real video
+## Live demo — the whole system, with a picture
+
+```bash
+python integration/live_demo.py \
+    --video "Class Dataset/CR # 29 - Tuesday 6 Oct 2026 - 1155 to 1305.mp4" \
+    --start 1200 --gallery module_sg3/week5_sface/galleries/verified.json
+
+python integration/live_demo.py --camera 0 --gallery module_sg3/week5_sface/galleries/verified.json
+```
+
+Real time (~22-25 FPS at 2560x1440) by detecting every 3rd frame and recognising each
+track at most once every 2 seconds. Boxes are colour-coded: green Present, yellow
+recognised, grey UNKNOWN, **red rejected by SG-2 with the reason printed underneath**.
+Full guide, keys and flags: [`integration/LIVE_DEMO.md`](integration/LIVE_DEMO.md).
+
+## The same pipeline without a window (batch run)
 ```bash
 python integration/run_pipeline.py \
     --video "Class Dataset/CR # 29 - Tuesday 6 Oct 2026 - 1155 to 1305.mp4" \
