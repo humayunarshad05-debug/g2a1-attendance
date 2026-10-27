@@ -101,6 +101,19 @@ def main():
     print(f"{len(people)} identities in {args.source}\n")
 
     os.makedirs(args.crops, exist_ok=True)
+    # The crops folder is a derived artefact, so it must mirror the source exactly.
+    # Without this, renaming "001" to a real name leaves the old folder behind for
+    # ever: the gallery is still right (it is built from this run's samples, not from
+    # the folder), but anyone enrolling straight from the crops directory would pick
+    # up identities that no longer exist.
+    stale = [d for d in sorted(os.listdir(args.crops))
+             if os.path.isdir(os.path.join(args.crops, d)) and d not in people]
+    for d in stale:
+        shutil.rmtree(os.path.join(args.crops, d))
+    if stale:
+        print(f"  removed {len(stale)} crop folder(s) with no matching source: "
+              f"{', '.join(stale)}\n")
+
     samples, report, skipped = [], [], []
     with tempfile.TemporaryDirectory() as tmp:
         for person in people:
