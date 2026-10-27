@@ -37,7 +37,7 @@ has to be solved before attendance can work.
 cd module_sg3/week5_sface
 python scripts/download_models.py                      # verifies pinned SHA-256
 python -m unittest discover -s tests -v                # 11 tests
-python scripts/make_verified_manifest.py               # build enrolment + probes from our photos
+python3 ../../datasets/tools/build_named_gallery.py    # gallery from the named photo folders
 python scripts/enroll.py --input data/private/verified/enroll \
        --gallery galleries/verified.json --aligned
 python scripts/experiment.py --configs configs/sface_cosine.json configs/sface_strict.json \
@@ -145,7 +145,8 @@ discard 56% of genuine matches. Full write-up and the threshold sweep:
 | Path | What |
 |---|---|
 | `week5_sface/sg3/` | the module: `backends.py`, `core.py`, `service.py`, `team_adapter.py` |
-| `week5_sface/scripts/make_verified_manifest.py` | builds enrolment + probes from our photos |
+| `datasets/tools/build_named_gallery.py` | gallery from the named photo folders |
+| `datasets/tools/build_camera_gallery.py` | gallery enrolled from the classroom camera |
 | `week5_sface/scripts/analyse_by_condition.py` | per-size breakdown and threshold sweep |
 | `week5_sface/data/private/identity_groups.json` | the human-verified identity map |
 | `week5_sface/results/verified/` | comparison tables, predictions, by-condition analysis |

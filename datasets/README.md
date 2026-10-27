@@ -103,32 +103,50 @@ reading too much into a metric that is averaged over size bins.
 
 ## B. Building the enrollment set (SG-3)
 
-```bash
-# convert HEIC -> JPEG, shrink, and write a roster template
-python datasets/tools/prepare_enrollment.py --input "Class Dataset" --out datasets/raw/enrollment
+`Class Dataset/` is **one folder per student, named after them**, with 1-4 photos inside:
 
-# flag photos that do not contain exactly one face (SG-3's enroll script refuses those)
-python datasets/tools/prepare_enrollment.py --out datasets/raw/enrollment --check
-
-# after filling student_id + consent in roster.csv:
-python datasets/tools/prepare_enrollment.py --out datasets/raw/enrollment --apply
+```
+Class Dataset/
+    Hamayun Arshad/   IMG_4755.HEIC  IMG_4756.HEIC
+    M Ibraheem/       IMG_4729.HEIC  ...
 ```
 
-Current state: **52 photos converted, 45 contain exactly one face.** Seven
-(`IMG_4705, 4717, 4718, 4721, 4743, 4768, 4771`) contain two - someone is in the background.
-Crop them to one person before enrolling.
+One command turns that into a gallery:
 
-`roster.csv` is the only step a human must do: nobody but you knows which registration number
-belongs to which photo. A row without `consent = yes` is skipped by `--apply`.
+```bash
+python3 datasets/tools/build_named_gallery.py
+```
+
+It converts HEIC, takes the largest face per photo (several have someone in the
+background), aligns to 112x112 through SG-2, averages the embeddings per student and
+writes `module_sg3/week5_sface/galleries/class.json`. It also reports which students
+have only one usable photo, and which pairs sit closest in embedding space.
+
+**Re-run it after any rename, addition or deletion.** The crops under
+`datasets/raw/enrollment_named/` and the gallery are both derived artefacts; the tool
+prunes crop folders whose source folder has gone.
+
+Current state: **22 students, 51 photos.** Five have a single usable photo
+(Hashir Arif, Sherayar, Taha Mehmood, Tayyaba Naveed, Umar Muktar) and will be the
+weakest entries - averaging two or more captures is what makes a gallery robust.
+
+### Enrolling from the camera instead
+Measured (`module_sg3/weekly_work/camera_enrolment_experiment/`): phone portraits score
+0.33 against classroom crops, the level of a *wrong* match, while crops enrolled from the
+camera score 0.60. For the deployment gallery use:
+
+```bash
+python3 datasets/tools/build_camera_gallery.py --enrol_at 600 --window 180
+```
+
+It enrols by seat and writes a label sheet so a human can put names to `SEAT_01 ...`
+in one pass.
 
 ### Consent and privacy
-* Only include someone who **agreed, in writing**, to be in the dataset, and tell them what
-  it is for and how long it is kept.
-* Use the registration number, never a name. The roster mapping ID -> person stays out of git.
+* Only include someone who **agreed, in writing**, and tell them what it is for.
+* Use the registration number rather than a name wherever the mapping is stored.
 * Galleries and embeddings are personal data too - they stay out of git with the photos.
 * Keep the repository private regardless.
-
----
 
 ## Rules for our own recordings
 - Record **only with permission**, and say what it is for.

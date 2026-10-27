@@ -33,6 +33,14 @@ not be settled by looking, so they were **excluded rather than guessed at**.
 This is the finding to lead with at the demo: it is invisible unless you check, and it
 silently corrupts every recognition number.
 
+> **Superseded, data retired.** This experiment used pseudonymous identities
+> (`P001 ...`) inferred by similarity and checked by eye, because no names existed.
+> `Class Dataset/` is now one folder per student with their real name, so
+> `build_named_gallery.py` replaces this whole path. The probe images and the
+> `make_verified_manifest.py` script have been deleted as superseded; the gallery
+> (`galleries/verified.json`), the identity map and the results tables are kept, so
+> every number below is still checkable.
+
 ## 2. The experiment
 Enrol on **capture A**; probe with **capture B**, a genuinely different photograph of the
 same person, rescaled so the face is 112, 64, 48, 40, 32 or 24 px - the range SG-1
@@ -40,7 +48,7 @@ measured in our classroom - plus blur and 20° tilt at 48 px. The 9 single-captu
 students are never enrolled, so a false accept is a real false accept.
 
 ```bash
-python scripts/make_verified_manifest.py
+# (make_verified_manifest.py has been retired - see the note above)
 python scripts/enroll.py --input data/private/verified/enroll --gallery galleries/verified.json --aligned
 python scripts/experiment.py --configs configs/sface_cosine.json configs/sface_strict.json configs/sface_l2.json \
     --galleries galleries/verified.json galleries/verified.json galleries/verified.json \
