@@ -481,9 +481,13 @@ def main():
                                             min_duration_s=args.min_duration)
                 print("attendance reset")
             elif k == ord("s"):
-                name = f"demo_{time.strftime('%H%M%S')}.png"
+                # screenshots are frames of real people, so they go to the gitignored
+                # output folder rather than whatever directory you happened to run from
+                shots = os.path.join(ROOT, "integration", "output")
+                os.makedirs(shots, exist_ok=True)
+                name = os.path.join(shots, f"demo_{time.strftime('%H%M%S')}.png")
                 cv2.imwrite(name, canvas)
-                print("saved", name)
+                print("saved", os.path.relpath(name, ROOT))
             elif k == ord("["):
                 args.detect_every = min(30, args.detect_every + 1)
             elif k == ord("]"):

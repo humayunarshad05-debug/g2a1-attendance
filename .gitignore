@@ -30,5 +30,7 @@ module_sg2/models/
 module_sg2/results/
 # archives of anything above are still faces - match them wherever they land
 *.zip
+# screenshots the live demo saves (press s) are frames of real people
+demo_*.png
 module_sg3/week5_sface/galleries/
 module_sg3/week5_sface/data/private/
