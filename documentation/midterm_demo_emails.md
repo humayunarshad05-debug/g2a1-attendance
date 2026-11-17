@@ -11,11 +11,11 @@ Record the video first: each sub-group's `midterm/demo_link.md` has the exact co
 ### SG-1 - Classroom Face Detection
 
 **To:** unawaz.msee25seecs@seecs.edu.pk
-**Subject:** `CS-477 Midterm Demo - Group 2 - SG-1`
+**Subject:** `CS-477 Midterm Demo – Group 2 – SG-1`
 **Attachment:** `demo_video.mp4` (see `module_sg1/midterm/demo_link.md` for how to record it)
 
 ```
-Dear Sir,
+Dear Ma'am,
 
 Please find attached the midterm demonstration video for our sub-group.
 
@@ -36,11 +36,11 @@ Abbas Rahman (453811), Hamayun Arshad (454460)
 ### SG-2 - Face Quality, Alignment & Preprocessing
 
 **To:** unawaz.msee25seecs@seecs.edu.pk
-**Subject:** `CS-477 Midterm Demo - Group 2 - SG-2`
+**Subject:** `CS-477 Midterm Demo – Group 2 – SG-2`
 **Attachment:** `demo_video.mp4` (see `module_sg2/midterm/demo_link.md` for how to record it)
 
 ```
-Dear Sir,
+Dear Ma'am,
 
 Please find attached the midterm demonstration video for our sub-group.
 
@@ -61,11 +61,11 @@ Muhammad Ibraheem (414115), Haleema Kausar
 ### SG-3 - Student Face Recognition
 
 **To:** unawaz.msee25seecs@seecs.edu.pk
-**Subject:** `CS-477 Midterm Demo - Group 2 - SG-3`
+**Subject:** `CS-477 Midterm Demo – Group 2 – SG-3`
 **Attachment:** `demo_video.mp4` (see `module_sg3/midterm/demo_link.md` for how to record it)
 
 ```
-Dear Sir,
+Dear Ma'am,
 
 Please find attached the midterm demonstration video for our sub-group.
 
@@ -86,11 +86,11 @@ Mudassar Shakeel (454982), Taha Mahmood (454573)
 ### SG-4 - Multi-Person Tracking & Identity Association
 
 **To:** unawaz.msee25seecs@seecs.edu.pk
-**Subject:** `CS-477 Midterm Demo - Group 2 - SG-4`
+**Subject:** `CS-477 Midterm Demo – Group 2 – SG-4`
 **Attachment:** `demo_video.mp4` (see `module_sg4/midterm/demo_link.md` for how to record it)
 
 ```
-Dear Sir,
+Dear Ma'am,
 
 Please find attached the midterm demonstration video for our sub-group.
 
@@ -111,11 +111,11 @@ Shehryar Khan (425520), Muhammad Hussain (457358)
 ### SG-5 - Attendance Decision & Validation
 
 **To:** unawaz.msee25seecs@seecs.edu.pk
-**Subject:** `CS-477 Midterm Demo - Group 2 - SG-5`
+**Subject:** `CS-477 Midterm Demo – Group 2 – SG-5`
 **Attachment:** `demo_video.mp4` (see `module_sg5/midterm/demo_link.md` for how to record it)
 
 ```
-Dear Sir,
+Dear Ma'am,
 
 Please find attached the midterm demonstration video for our sub-group.
 
@@ -136,11 +136,11 @@ Muhammad Omer Mukhtar (479787), Mahad Ahmed (455101)
 ### SG-6 - Embedded Deployment & System Integration
 
 **To:** unawaz.msee25seecs@seecs.edu.pk
-**Subject:** `CS-477 Midterm Demo - Group 2 - SG-6`
+**Subject:** `CS-477 Midterm Demo – Group 2 – SG-6`
 **Attachment:** `demo_video.mp4` (see `embedded_sg6/midterm/demo_link.md` for how to record it)
 
 ```
-Dear Sir,
+Dear Ma'am,
 
 Please find attached the midterm demonstration video for our sub-group.
 

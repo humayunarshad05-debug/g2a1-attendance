@@ -7,7 +7,7 @@ Everything needed for SG-1's post-midterm demo submission is in this folder.
 | Field | Value |
 |---|---|
 | **To** | `unawaz.msee25seecs@seecs.edu.pk` |
-| **Subject** | `CS-477 Midterm Demo - Group 2 - SG-1` |
+| **Subject** | `CS-477 Midterm Demo – Group 2 – SG-1` |
 | **Body** | paste from [`email_body.txt`](email_body.txt) |
 | **Attachment** | `demo_video.mp4` from this folder |
 | **Sent by** | one of the two SG-1 members - **not** a single person sending for all six sub-groups |
@@ -35,7 +35,7 @@ That writes `demo_video.mp4` and `detector_comparison.jpg` here.
       If you re-generate it larger, check the size before attaching - Gmail
       silently converts an oversized attachment to a Drive link, which the
       marker may not be able to open.
-- [ ] Subject line is exactly `CS-477 Midterm Demo - Group 2 - SG-1`
+- [ ] Subject line is exactly `CS-477 Midterm Demo – Group 2 – SG-1`
 - [ ] Both members' names and registration numbers are in the body
 - [ ] Sent to `unawaz.msee25seecs@seecs.edu.pk`
 - [ ] A copy of the video is kept somewhere outside the repository
