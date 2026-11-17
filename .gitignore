@@ -34,3 +34,11 @@ module_sg2/results/
 demo_*.png
 module_sg3/week5_sface/galleries/
 module_sg3/week5_sface/data/private/
+
+# demo videos and stills for the submission emails - these are frames of real
+# classmates. Email them, never commit them.
+*/midterm/mail/*.mp4
+*/midterm/mail/*.jpg
+*/midterm/mail/*.jpeg
+*/midterm/mail/*.png
+*/midterm/mail/*.mov

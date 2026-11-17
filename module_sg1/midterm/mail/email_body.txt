@@ -1,0 +1,29 @@
+Dear Sir,
+
+Please find attached the midterm demonstration video for our sub-group.
+
+Group number:     G2-A1 (Group 2, Project A1 - Automatic Class Attendance Monitoring)
+Sub-group:        SG-1 - Classroom Face Detection
+Members:          Abbas Rahman (453811)
+                  Hamayun Arshad (454460)
+
+The video shows our face detection module running on our own classroom recording.
+It compares the Week 4 Haar baseline against the two candidates we evaluated, and
+shows the selected configuration detecting faces live.
+
+Selected primary algorithm:  YuNet (OpenCV FaceDetectorYN), score threshold 0.5,
+                             at native camera resolution.
+                             Precision 0.964, recall 0.976, F1 0.970 on 83
+                             hand-checked faces from our own lecture; 72 ms/frame
+                             on the laptop and 311 ms/frame on the Jetson Orin Nano.
+Backup / alternative:        SCRFD-10GF with 2x2 tiled inference - same F1 (0.969)
+                             but resolution-independent, for the case where the
+                             Jetson cannot process full-resolution frames.
+
+Code, the midterm README and the measured latency/FPS figures are in the team
+repository under module_sg1/midterm/.
+
+Regards,
+Abbas Rahman (453811)
+Hamayun Arshad (454460)
+SG-1, Group G2-A1
