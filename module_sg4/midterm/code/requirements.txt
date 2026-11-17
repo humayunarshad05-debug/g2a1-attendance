@@ -1,0 +1,5 @@
+# Minimum packages for this module. Python 3.9+ (the Jetson runs 3.12.3).
+# Install:  python3 -m pip install -r requirements.txt
+opencv-python>=4.8      # 4.8+ is required: YuNet 2023mar needs cv2.FaceDetectorYN
+numpy>=1.21
+scipy>=1.9           # Hungarian assignment for the SORT tracker

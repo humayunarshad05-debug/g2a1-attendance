@@ -176,4 +176,6 @@ crops score 0.237 against it; two different people score 0.240). The panel will 
 `Present 0/7`, and that is the true state of the project, not a bug in the demo. Fixing
 it means re-enrolling through the classroom camera — integration issue 10.
 
-Timings are a laptop CPU. There are still no Jetson measurements.
+Timings above are a laptop CPU. The same pipeline has since been measured on the
+Jetson Orin Nano (27 Oct 2026): **30 FPS live on a USB camera at 640x480**, and
+0.8 FPS on 2560x1440 recorded video. See `documentation/G2A1_Jetson_Readings.pdf`.

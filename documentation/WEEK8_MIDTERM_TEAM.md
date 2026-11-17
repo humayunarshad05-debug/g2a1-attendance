@@ -3,6 +3,13 @@
 **Team lead:** Muhammad Ibraheem · **Target:** NVIDIA Jetson Orin Nano 8GB
 **Stage 1: 30 marks** — A working demonstrations (15) · B GitHub & project management (10) · C Jetson & camera readiness (5)
 
+> **Superseded on 27 Oct 2026.** This document records the state at the Week 8
+> midterm, when the Jetson had not been booted. It has since been booted and
+> measured: see `documentation/G2A1_Jetson_Readings.pdf`. Rubric component C is
+> now met; the remaining Jetson blocker is that there is no GPU path (no CUDA
+> toolkit), so all readings are CPU-only. The rest of this document stands.
+
+
 ---
 
 ## 1. Where the project stands in one table

@@ -2,6 +2,13 @@
 **Module:** Classroom Face Detection · **Members:** Abbas Rahman (453811), Hamayun Arshad (454460)
 **Project:** G2-A1 Automatic Class Attendance Monitoring · CS-477 · Target: Jetson Orin Nano 8GB
 
+> **Superseded on 27 Oct 2026.** This document records the state at the Week 8
+> midterm, when the Jetson had not been booted. It has since been booted and
+> measured: see `documentation/G2A1_Jetson_Readings.pdf`. Rubric component C is
+> now met; the remaining Jetson blocker is that there is no GPU path (no CUDA
+> toolkit), so all readings are CPU-only. The rest of this document stands.
+
+
 ---
 
 ## 1. One-paragraph summary

@@ -9,12 +9,12 @@ Automated check: **9 passed, 0 failed, 0 skipped.**
 
 | Subgroup | Folder | Merged to `main` | Tests pass (PC) | Tests pass (Jetson) | Runs on real data | Interface honoured | Notes |
 |---|---|---|---|---|---|---|---|
-| SG1 | `module_sg1` | pending PR | ✅ | ❌ no board | ✅ Labs 6-8 on our recording | ✅ frozen V1, unchanged since Lab 3 | ships YuNet @0.5 native: P 0.964 / R 0.976 |
-| SG2 | `module_sg2` | pending PR | ✅ | ❌ no board | ✅ thresholds swept on real faces | ⚠️ **via adapter** - see issue 6 | upload damage repaired (issues 1-4); defaults accept 2.5% of real faces |
-| SG3 | `module_sg3` | PR #1 merged (Week 5) + pending PR | ✅ 11 own tests | ❌ no board | ✅ real enrolment + probes | ✅ `team_adapter.py` | cosine 0.60: FAR 0.0%; portrait gallery does **not** transfer to our camera |
-| SG4 | `module_sg4` | pending PR | ✅ | ❌ no board | ✅ 1631 real detections | ✅ frozen V1 | IoU + `max_missed=15` beats SORT: 2 ID switches |
-| SG5 | `module_sg5` | pending PR | ✅ 28 own tests | ❌ no board | ⚠️ synthetic only | ✅ frozen V1 | package repaired (Python 3.9, missing `configs/`+`data/`) |
-| SG6 | `embedded_sg6` | pending PR | ✅ | ❌ **no board** | n/a | n/a | `check_integration.py` written; CI should now go green |
+| SG1 | `module_sg1` | pending PR | ✅ | ✅ 9/9 on the board | ✅ Labs 6-8 on our recording | ✅ frozen V1, unchanged since Lab 3 | ships YuNet @0.5 native: P 0.964 / R 0.976 |
+| SG2 | `module_sg2` | pending PR | ✅ | ✅ 9/9 on the board | ✅ thresholds swept on real faces | ⚠️ **via adapter** - see issue 6 | upload damage repaired (issues 1-4); defaults accept 2.5% of real faces |
+| SG3 | `module_sg3` | PR #1 merged (Week 5) + pending PR | ✅ 11 own tests | ✅ 9/9 on the board | ✅ real enrolment + probes | ✅ `team_adapter.py` | cosine 0.60: FAR 0.0%; portrait gallery does **not** transfer to our camera |
+| SG4 | `module_sg4` | pending PR | ✅ | ✅ 9/9 on the board | ✅ 1631 real detections | ✅ frozen V1 | IoU + `max_missed=15` beats SORT: 2 ID switches |
+| SG5 | `module_sg5` | pending PR | ✅ 28 own tests | ✅ 9/9 on the board | ⚠️ synthetic only | ✅ frozen V1 | package repaired (Python 3.9, missing `configs/`+`data/`) |
+| SG6 | `embedded_sg6` | pending PR | ✅ | ✅ **9/9 on the board** | n/a | n/a | Jetson booted and measured 27 Oct; no GPU path yet |
 
 Legend: ✅ done · ⚠️ works with a caveat · ❌ not done
 
@@ -31,7 +31,11 @@ Whole pipeline, real video, every module real, 30 sampled frames:
 | **end to end** | **~2.7 FPS (laptop CPU)** |
 
 ## Blockers, most damaging first
-1. **No Jetson measurements exist.** Rubric component C; blocks Labs 9-14 for everyone.
+1. ~~No Jetson measurements exist.~~ **DONE 27 Oct 2026** - board booted, stack recorded,
+   camera path and full pipeline measured (`documentation/G2A1_Jetson_Readings.pdf`).
+   **Replaced by:** no GPU path. The Orin GPU is unused - no CUDA toolkit, OpenCV built
+   without CUDA - so every reading is the 6 ARM cores, 2.9-4.1x slower than the laptop.
+   Installing CUDA + a TensorRT/ONNX-GPU path is now the highest-value action.
 2. **Enrollment photos do not transfer to the classroom camera** (SG-3: classroom crops
    score 0.237 against the gallery; two *different* people score 0.240). Until this is
    fixed no end-to-end attendance number means anything.
