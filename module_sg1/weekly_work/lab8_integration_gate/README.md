@@ -89,7 +89,7 @@ tops of heads.
 
 ## 5. Caveats
 * Attendance output is still meaningless (everyone "Absent"): SG-3's gallery is the 4 cartoon
-  mock students. Real enrollment needs `datasets/tools/prepare_enrollment.py` plus the roster —
+  mock students. Real enrollment needs `datasets/tools/build_named_gallery.py` plus the roster —
   52 photos are converted and checked, the ID mapping is SG-3's and the team's to fill in.
 * 3.6 FPS on a MacBook CPU is **not** a system performance claim. Jetson numbers are Labs 9-10.
 * 12 sampled frames is a smoke test of the integration, not a measurement of the system.

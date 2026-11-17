@@ -1,0 +1,33 @@
+{
+ "video": "myclassdata.mp4",
+ "enrol_at_s": 900.0,
+ "probe_at_s": 3000.0,
+ "minutes_apart": 35.0,
+ "seats_compared": 7,
+ "probe_crops": 70,
+ "camera_enrolled": {
+  "n_genuine": 70,
+  "n_impostor": 420,
+  "genuine_mean": 0.484,
+  "genuine_p10": 0.238,
+  "impostor_mean": 0.279,
+  "impostor_p90": 0.421,
+  "separation": 0.206
+ },
+ "rank1": 0.757,
+ "portrait_best_match_mean": 0.364,
+ "reference": {
+  "genuine_portrait_pair": [
+   0.68,
+   0.86
+  ],
+  "different_people": 0.24
+ },
+ "verdict": "camera enrolment HELPS but is still short of the genuine range",
+ "caveats": [
+  "seat position is a proxy for identity",
+  "a student who changes seat becomes two people (pessimistic)",
+  "two students closer than the clustering tolerance merge (optimistic)",
+  "this cannot say WHO anyone is - that still needs the roster"
+ ]
+}

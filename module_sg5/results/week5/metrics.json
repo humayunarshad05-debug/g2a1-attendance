@@ -54,8 +54,8 @@
         "mean_decision_delay_seconds": 0.3925,
         "median_decision_delay_seconds": 0.4,
         "maximum_decision_delay_seconds": 0.4,
-        "mean_update_microseconds": 6.263991590214067,
-        "p95_update_microseconds": 52.625,
+        "mean_update_microseconds": 6.184682721712538,
+        "p95_update_microseconds": 52.75,
         "observations_processed": 1308
       },
       "case_results": [
@@ -1625,8 +1625,8 @@
         "mean_decision_delay_seconds": 1.0685714285714285,
         "median_decision_delay_seconds": 0.8,
         "maximum_decision_delay_seconds": 4.8,
-        "mean_update_microseconds": 5.86777370030581,
-        "p95_update_microseconds": 10.625,
+        "mean_update_microseconds": 5.868159785932722,
+        "p95_update_microseconds": 7.292,
         "observations_processed": 1308
       },
       "case_results": [
@@ -3244,8 +3244,8 @@
         "mean_decision_delay_seconds": 1.96,
         "median_decision_delay_seconds": 1.6,
         "maximum_decision_delay_seconds": 5.6,
-        "mean_update_microseconds": 5.534811926605505,
-        "p95_update_microseconds": 5.375,
+        "mean_update_microseconds": 5.4632798165137615,
+        "p95_update_microseconds": 4.875,
         "observations_processed": 1308
       },
       "case_results": [
@@ -4819,8 +4819,8 @@
         "mean_decision_delay_seconds": 1.5933333333333333,
         "median_decision_delay_seconds": 1.2,
         "maximum_decision_delay_seconds": 5.2,
-        "mean_update_microseconds": 5.723944189602446,
-        "p95_update_microseconds": 5.208,
+        "mean_update_microseconds": 5.61422629969419,
+        "p95_update_microseconds": 5.291,
         "observations_processed": 1308
       },
       "case_results": [
@@ -6390,8 +6390,8 @@
         "mean_decision_delay_seconds": 2.3533333333333335,
         "median_decision_delay_seconds": 2.0,
         "maximum_decision_delay_seconds": 6.0,
-        "mean_update_microseconds": 5.703204128440367,
-        "p95_update_microseconds": 5.333,
+        "mean_update_microseconds": 5.610865443425077,
+        "p95_update_microseconds": 5.084,
         "observations_processed": 1308
       },
       "case_results": [
@@ -7969,8 +7969,8 @@
         "mean_decision_delay_seconds": 3.5233333333333334,
         "median_decision_delay_seconds": 3.2,
         "maximum_decision_delay_seconds": 7.2,
-        "mean_update_microseconds": 6.023214831804282,
-        "p95_update_microseconds": 5.708,
+        "mean_update_microseconds": 5.929758409785933,
+        "p95_update_microseconds": 5.458,
         "observations_processed": 1308
       },
       "case_results": [
@@ -9560,8 +9560,8 @@
         "mean_decision_delay_seconds": 2.3261538461538462,
         "median_decision_delay_seconds": 2.0,
         "maximum_decision_delay_seconds": 6.0,
-        "mean_update_microseconds": 7.8650351681957185,
-        "p95_update_microseconds": 11.958,
+        "mean_update_microseconds": 7.718231651376147,
+        "p95_update_microseconds": 9.333,
         "observations_processed": 1308
       },
       "case_results": [
@@ -11111,8 +11111,8 @@
         "mean_decision_delay_seconds": 2.4492307692307693,
         "median_decision_delay_seconds": 2.0,
         "maximum_decision_delay_seconds": 6.0,
-        "mean_update_microseconds": 7.590233944954129,
-        "p95_update_microseconds": 12.25,
+        "mean_update_microseconds": 7.653576452599388,
+        "p95_update_microseconds": 9.417,
         "observations_processed": 1308
       },
       "case_results": [
@@ -12662,8 +12662,8 @@
         "mean_decision_delay_seconds": 2.4945454545454546,
         "median_decision_delay_seconds": 2.0,
         "maximum_decision_delay_seconds": 6.0,
-        "mean_update_microseconds": 7.372379204892966,
-        "p95_update_microseconds": 8.625,
+        "mean_update_microseconds": 7.129533639143731,
+        "p95_update_microseconds": 8.167,
         "observations_processed": 1308
       },
       "case_results": [
@@ -14253,7 +14253,7 @@
         "mean_decision_delay_seconds": 0.3925,
         "median_decision_delay_seconds": 0.4,
         "maximum_decision_delay_seconds": 0.4,
-        "mean_update_microseconds": 5.9962125382263,
+        "mean_update_microseconds": 6.313746177370031,
         "p95_update_microseconds": 52.875,
         "observations_processed": 654
       },
@@ -15060,8 +15060,8 @@
         "mean_decision_delay_seconds": 1.0685714285714285,
         "median_decision_delay_seconds": 0.8,
         "maximum_decision_delay_seconds": 4.8,
-        "mean_update_microseconds": 5.9322691131498475,
-        "p95_update_microseconds": 7.458,
+        "mean_update_microseconds": 6.262992354740061,
+        "p95_update_microseconds": 10.625,
         "observations_processed": 654
       },
       "case_results": [
@@ -15891,8 +15891,8 @@
         "mean_decision_delay_seconds": 1.96,
         "median_decision_delay_seconds": 1.6,
         "maximum_decision_delay_seconds": 5.6,
-        "mean_update_microseconds": 5.4778470948012234,
-        "p95_update_microseconds": 5.042,
+        "mean_update_microseconds": 6.330151376146789,
+        "p95_update_microseconds": 10.708,
         "observations_processed": 654
       },
       "case_results": [
@@ -16700,8 +16700,8 @@
         "mean_decision_delay_seconds": 1.5933333333333333,
         "median_decision_delay_seconds": 1.2,
         "maximum_decision_delay_seconds": 5.2,
-        "mean_update_microseconds": 5.593966360856269,
-        "p95_update_microseconds": 5.333,
+        "mean_update_microseconds": 6.108047400611621,
+        "p95_update_microseconds": 5.625,
         "observations_processed": 654
       },
       "case_results": [
@@ -17507,8 +17507,8 @@
         "mean_decision_delay_seconds": 2.3533333333333335,
         "median_decision_delay_seconds": 2.0,
         "maximum_decision_delay_seconds": 6.0,
-        "mean_update_microseconds": 5.685509174311926,
-        "p95_update_microseconds": 5.125,
+        "mean_update_microseconds": 6.173914373088685,
+        "p95_update_microseconds": 7.167,
         "observations_processed": 654
       },
       "case_results": [
@@ -18318,8 +18318,8 @@
         "mean_decision_delay_seconds": 3.5233333333333334,
         "median_decision_delay_seconds": 3.2,
         "maximum_decision_delay_seconds": 7.2,
-        "mean_update_microseconds": 6.01243119266055,
-        "p95_update_microseconds": 5.708,
+        "mean_update_microseconds": 6.56968501529052,
+        "p95_update_microseconds": 6.333,
         "observations_processed": 654
       },
       "case_results": [
@@ -19135,8 +19135,8 @@
         "mean_decision_delay_seconds": 2.3261538461538462,
         "median_decision_delay_seconds": 2.0,
         "maximum_decision_delay_seconds": 6.0,
-        "mean_update_microseconds": 7.6236131498470945,
-        "p95_update_microseconds": 11.875,
+        "mean_update_microseconds": 7.4680550458715595,
+        "p95_update_microseconds": 8.25,
         "observations_processed": 654
       },
       "case_results": [
@@ -19932,8 +19932,8 @@
         "mean_decision_delay_seconds": 2.4492307692307693,
         "median_decision_delay_seconds": 2.0,
         "maximum_decision_delay_seconds": 6.0,
-        "mean_update_microseconds": 7.4484525993883794,
-        "p95_update_microseconds": 10.375,
+        "mean_update_microseconds": 8.026951070336391,
+        "p95_update_microseconds": 8.75,
         "observations_processed": 654
       },
       "case_results": [
@@ -20729,8 +20729,8 @@
         "mean_decision_delay_seconds": 2.4945454545454546,
         "median_decision_delay_seconds": 2.0,
         "maximum_decision_delay_seconds": 6.0,
-        "mean_update_microseconds": 7.587923547400612,
-        "p95_update_microseconds": 8.042,
+        "mean_update_microseconds": 7.0192874617737,
+        "p95_update_microseconds": 7.916,
         "observations_processed": 654
       },
       "case_results": [
@@ -21514,7 +21514,7 @@
   ],
   "environment": {
     "python": "3.9.6",
-    "platform": "macOS-27.0.1-arm64-arm-64bit"
+    "platform": "macOS-27.2.1-arm64-arm-64bit"
   },
   "source_sha256": {
     "__init__.py": "b3cd43f2878cb13c396e40ddf80d93a93d78a03193b0579e3169b75960894ce3",

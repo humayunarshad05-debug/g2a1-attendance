@@ -1,0 +1,69 @@
+{
+ "enrol_window": [
+  300.0,
+  900.0
+ ],
+ "test_window": [
+  2400.0,
+  3000.0
+ ],
+ "seats_enrolled": 13,
+ "seats_held_out": 5,
+ "known_crops": 121,
+ "stranger_crops": 68,
+ "known_top_mean": 0.598,
+ "stranger_top_mean": 0.514,
+ "rank1": 0.612,
+ "sweep": [
+  {
+   "threshold": 0.35,
+   "identified": 0.612,
+   "far": 1.0
+  },
+  {
+   "threshold": 0.4,
+   "identified": 0.612,
+   "far": 0.956
+  },
+  {
+   "threshold": 0.45,
+   "identified": 0.595,
+   "far": 0.838
+  },
+  {
+   "threshold": 0.5,
+   "identified": 0.57,
+   "far": 0.588
+  },
+  {
+   "threshold": 0.55,
+   "identified": 0.504,
+   "far": 0.309
+  },
+  {
+   "threshold": 0.6,
+   "identified": 0.38,
+   "far": 0.088
+  },
+  {
+   "threshold": 0.65,
+   "identified": 0.273,
+   "far": 0.0
+  },
+  {
+   "threshold": 0.7,
+   "identified": 0.132,
+   "far": 0.0
+  }
+ ],
+ "best_safe": {
+  "threshold": 0.65,
+  "identified": 0.273,
+  "far": 0.0
+ },
+ "caveats": [
+  "seat position is a proxy for identity",
+  "one lecture, one room, one camera",
+  "held-out seats are strangers only in the sense of not being enrolled; they are in the same room under the same lighting, which is the hardest case for rejection"
+ ]
+}

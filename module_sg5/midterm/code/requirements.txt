@@ -1,0 +1,2 @@
+# SG-5 runs on the Python standard library only - nothing to install.
+# Python 3.9 or newer.

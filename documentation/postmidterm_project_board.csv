@@ -1,0 +1,12 @@
+Title,Status,Labels,Assignee,Notes
+PM | SG-6 | Install CUDA toolkit + GPU inference path,To Do,"PM,SG6,Jetson,CRITICAL",Rizwan/Ghulam,"Jetson blocker 1: Orin GPU unused, all readings CPU-only and 2.9-4.1x slower than the laptop. Then re-run jetson_benchmark with --backends cpu,cuda,cuda_fp16."
+PM | SG-6 | Push the raw Jetson result files to the repo,To Do,"PM,SG6,Integration",Rizwan/Ghulam,embedded_sg6/results/jetson_20261027/ and env_lock_jetson.txt exist on the board's clone only; every number in the latency reports should be traceable to a file here.
+PM | SG-6 | Request MJPG in live_demo so the camera runs 30fps above 640x480,To Do,"PM,SG6,Code",Rizwan/Ghulam,"Jetson blocker 3: one line, cap.set(cv2.CAP_PROP_FOURCC, VideoWriter_fourcc(*'MJPG'))."
+PM | ALL | Record the sub-group demo video,To Do,"PM,Documentation",each pair,See <module>/midterm/demo_link.md for the exact command and what to show. Not committed - faces.
+PM | ALL | Email the demo video to unawaz.msee25seecs@seecs.edu.pk,To Do,"PM,Documentation",each pair,"One email per sub-group, subject 'CS-477 Midterm Demo - Group 2 - SG-<n>'. Drafts in documentation/midterm_demo_emails.md."
+PM | TEAM | Fill roster.csv - student ID + written consent,To Do,"PM,Documentation,CRITICAL",Ibraheem,Still the blocker behind every identity in the project being a folder name or seat number.
+PM | SG-3+SG-6 | Re-enrol 3-5 crops per student through the classroom camera,To Do,"PM,SG3,SG6,CRITICAL",Mudassar/Taha + Rizwan,"Integration issue 10, confirmed again on the Jetson live run: portrait enrolment gives weak matches only."
+PM | TEAM | Manual roll call for one recorded lecture,To Do,"PM,Documentation,CRITICAL",any member,The 40-mark integrated-system metric still has no ground truth.
+PM | SG-6 | Jetson readings measured and written up,Done,"PM,SG6,Jetson",Rizwan/Ghulam,"27 Oct 2026: platform, stack, camera path, detector benchmark, full pipeline. documentation/G2A1_Jetson_Readings.pdf. Rubric component C met."
+PM | ALL | midterm/ submission folders created,Done,"PM,Documentation",all pairs,"README_mid_evaluation.md, code/ with run command + requirements, latency.md, demo_link.md for all six."
+PM | TEAM | AI / open-source disclosure in README,Done,"PM,Documentation",Ibraheem,Required by the advisory. Root README + every midterm README.

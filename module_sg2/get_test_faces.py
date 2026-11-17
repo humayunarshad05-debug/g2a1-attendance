@@ -3,7 +3,7 @@ get_test_faces.py  -  assemble the face images SG2's experiments run on.
 
 Two sources, in order of preference:
 
-  --enrollment   OUR OWN enrollment photos (datasets/raw/enrollment/images), cropped
+  --enrollment   OUR OWN enrollment photos (Class Dataset/<Name>/), cropped
                  to the face by YuNet. This is the right source: they are the actual
                  people the system must handle, and they need no network.
   --samples      a few public sample photos, for someone who has not got the dataset
@@ -20,12 +20,13 @@ import argparse
 import os
 import shutil
 import sys
+import tempfile
 
 import cv2
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-ENROLL = os.path.join(ROOT, "datasets", "raw", "enrollment", "images")
+SOURCE = os.path.join(ROOT, "Class Dataset")      # one folder per student
 OUT = os.path.join(HERE, "test_data")
 SAMPLES = [
     ("sample_t1.jpg", "https://raw.githubusercontent.com/opencv/opencv/4.x/samples/data/lena.jpg"),
@@ -36,14 +37,30 @@ SAMPLES = [
 def from_enrollment(n, margin=0.35):
     sys.path.insert(0, HERE)
     from mock_sg1 import from_yunet
-    if not os.path.isdir(ENROLL):
-        raise SystemExit(f"{ENROLL} not found\n"
-                         "  build it first: python datasets/tools/prepare_enrollment.py "
-                         "--input 'Class Dataset' --out datasets/raw/enrollment")
-    names = sorted(f for f in os.listdir(ENROLL) if f.lower().endswith((".jpg", ".png")))[:n]
+    if not os.path.isdir(SOURCE):
+        raise SystemExit(f"{SOURCE} not found - it holds one folder per student")
+    # The dataset is one folder per student now, so walk it instead of a flat directory.
+    # HEIC needs converting; macOS ships sips, which build_named_gallery.py also uses.
+    names = []
+    for person in sorted(os.listdir(SOURCE)):
+        d = os.path.join(SOURCE, person)
+        if os.path.isdir(d):
+            names += [os.path.join(person, f) for f in sorted(os.listdir(d))
+                      if f.lower().endswith((".jpg", ".png", ".heic", ".heif"))]
+    names = names[:n]
     kept = 0
     for name in names:
-        img = cv2.imread(os.path.join(ENROLL, name))
+        src = os.path.join(SOURCE, name)
+        if src.lower().endswith((".heic", ".heif")):
+            import shutil as _sh, subprocess as _sp, tempfile as _tf
+            if not _sh.which("sips"):
+                print(f"  skip {name}: HEIC needs macOS sips")
+                continue
+            tmp = os.path.join(tempfile.gettempdir(), "sg2_" + os.path.basename(name) + ".jpg")
+            _sp.run(["sips", "-s", "format", "jpeg", "-Z", "1600", src, "--out", tmp],
+                    check=True, capture_output=True)
+            src = tmp
+        img = cv2.imread(src)
         faces = from_yunet(img)
         if len(faces) != 1:                      # ambiguous source -> skip, do not guess
             print(f"  skip {name}: {len(faces)} faces")

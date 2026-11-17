@@ -25,7 +25,20 @@ Class Dataset/
 *.MOV
 datasets/raw/
 module_sg2/test_data/
+module_sg2/test_data*.zip
 module_sg2/models/
 module_sg2/results/
+# archives of anything above are still faces - match them wherever they land
+*.zip
+# screenshots the live demo saves (press s) are frames of real people
+demo_*.png
 module_sg3/week5_sface/galleries/
 module_sg3/week5_sface/data/private/
+
+# demo videos and stills for the submission emails - these are frames of real
+# classmates. Email them, never commit them.
+*/midterm/mail/*.mp4
+*/midterm/mail/*.jpg
+*/midterm/mail/*.jpeg
+*/midterm/mail/*.png
+*/midterm/mail/*.mov

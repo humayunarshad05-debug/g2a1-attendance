@@ -1,0 +1,71 @@
+{
+ "video": "myclassdata.mp4",
+ "enrol_at_s": 600.0,
+ "probe_at_s": 1500.0,
+ "minutes_apart": 15.0,
+ "seats_compared": 11,
+ "probe_crops": 195,
+ "camera_enrolled": {
+  "n_genuine": 195,
+  "n_impostor": 1950,
+  "genuine_mean": 0.555,
+  "genuine_p10": 0.311,
+  "impostor_mean": 0.331,
+  "impostor_p90": 0.462,
+  "separation": 0.224
+ },
+ "rank1": 0.744,
+ "portrait_best_match_mean": 0.329,
+ "reference": {
+  "genuine_portrait_pair": [
+   0.68,
+   0.86
+  ],
+  "different_people": 0.24
+ },
+ "verdict": "camera enrolment HELPS but is still short of the genuine range",
+ "threshold_sweep": [
+  {
+   "threshold": 0.35,
+   "genuine_accepted": 0.846,
+   "far": 0.425
+  },
+  {
+   "threshold": 0.4,
+   "genuine_accepted": 0.815,
+   "far": 0.26
+  },
+  {
+   "threshold": 0.45,
+   "genuine_accepted": 0.774,
+   "far": 0.128
+  },
+  {
+   "threshold": 0.5,
+   "genuine_accepted": 0.697,
+   "far": 0.045
+  },
+  {
+   "threshold": 0.55,
+   "genuine_accepted": 0.569,
+   "far": 0.007
+  },
+  {
+   "threshold": 0.6,
+   "genuine_accepted": 0.441,
+   "far": 0.001
+  },
+  {
+   "threshold": 0.65,
+   "genuine_accepted": 0.282,
+   "far": 0.0
+  }
+ ],
+ "suggested_threshold": 0.5,
+ "caveats": [
+  "seat position is a proxy for identity",
+  "a student who changes seat becomes two people (pessimistic)",
+  "two students closer than the clustering tolerance merge (optimistic)",
+  "this cannot say WHO anyone is - that still needs the roster"
+ ]
+}

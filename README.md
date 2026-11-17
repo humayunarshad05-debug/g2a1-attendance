@@ -23,14 +23,29 @@ python3 embedded_sg6/check_integration.py   # 9/9 - the same check CI runs on ev
 | 3 | Recognition | Lab 8 | cosine 0.60: **FAR 0.0%**, zero wrong identities; portrait gallery **does not transfer** to our camera |
 | 4 | Tracking | Lab 8 | IoU + `max_missed=15`: **2 ID switches**, 0.75 ms. SORT measured as worse |
 | 5 | Attendance decision | Lab 8 | `vote_60`: 4 false attendances vs baseline 8 — **synthetic data only** |
-| 6 | Jetson & integration | Lab 8 | whole system **2.7 FPS on a laptop**; **no Jetson measurements exist** |
+| 6 | Jetson & integration | Lab 9 | Jetson booted and measured: **30 FPS live at 640x480**, 0.8 FPS on 2560x1440 video |
 
 **Start here for the midterm:** [`documentation/WEEK8_MIDTERM_TEAM.md`](documentation/WEEK8_MIDTERM_TEAM.md)
 — demo running order, rubric mapping, and the three gaps to state out loud.
 Each pair has its own `module_sgN/WEEK8_MIDTERM.md` with a timed script and a
 "be ready to explain" list.
 
-## The whole system on real video
+## Live demo — the whole system, with a picture
+
+```bash
+python integration/live_demo.py \
+    --video "Class Dataset/CR # 29 - Tuesday 6 Oct 2026 - 1155 to 1305.mp4" \
+    --start 1200 --gallery module_sg3/week5_sface/galleries/verified.json
+
+python integration/live_demo.py --camera 0 --gallery module_sg3/week5_sface/galleries/verified.json
+```
+
+Real time (~22-25 FPS at 2560x1440) by detecting every 3rd frame and recognising each
+track at most once every 2 seconds. Boxes are colour-coded: green Present, yellow
+recognised, grey UNKNOWN, **red rejected by SG-2 with the reason printed underneath**.
+Full guide, keys and flags: [`integration/LIVE_DEMO.md`](integration/LIVE_DEMO.md).
+
+## The same pipeline without a window (batch run)
 ```bash
 python integration/run_pipeline.py \
     --video "Class Dataset/CR # 29 - Tuesday 6 Oct 2026 - 1155 to 1305.mp4" \
@@ -73,9 +88,53 @@ into git.**
 - SG-1's ground truth was **seeded by detectors and corrected by hand**, so its recall
   figures are upper bounds. Stated wherever they appear.
 - **SG-5's attendance results are entirely synthetic.**
-- **There are no Jetson measurements.** Every timing in this repository is a laptop CPU.
+- **Jetson readings exist since 27 Oct 2026** (`documentation/G2A1_Jetson_Readings.pdf`), but they are
+  **CPU-only**: the Orin GPU is unused because no CUDA toolkit is installed. Figures elsewhere in
+  this repository dated before that are laptop-only.
 - **No end-to-end attendance accuracy exists**, because no lecture has a manual roll call
   and enrolment does not yet transfer to the classroom camera.
+
+
+## Post-midterm submission (advisory of 17 Nov 2026)
+
+Each sub-group's submission is in `<module>/midterm/`:
+
+| Sub-group | Folder |
+|---|---|
+| SG-1 Detection | `module_sg1/midterm/` |
+| SG-2 Quality & alignment | `module_sg2/midterm/` |
+| SG-3 Recognition | `module_sg3/midterm/` |
+| SG-4 Tracking | `module_sg4/midterm/` |
+| SG-5 Attendance decision | `module_sg5/midterm/` |
+| SG-6 Jetson & integration | `embedded_sg6/midterm/` |
+
+Each contains `README_mid_evaluation.md` (primary and backup algorithm with the reason),
+`code/` (run command + requirements), `latency.md` (laptop **and** Jetson figures, shared
+across sub-groups) and `demo_link.md`. Email drafts: `documentation/midterm_demo_emails.md`.
+
+## AI-generated and open-source code (disclosure)
+
+**AI assistance.** A substantial part of this repository - code, experiments and all of
+the written documentation - was produced with **Claude (Anthropic), used through Claude
+Code**. The team directed the work: we supplied the problem, the data, the constraints
+and the decisions about what to measure, and we reviewed and ran what is committed. Every
+number reported is a real run on our own data. Several results overturned our own earlier
+conclusions and are recorded as such rather than quietly corrected.
+
+**Open-source components.**
+
+| Component | Source | Licence / terms |
+|---|---|---|
+| OpenCV (`opencv-python`) | https://opencv.org | Apache 2.0 |
+| YuNet detector `face_detection_yunet_2023mar.onnx` | [OpenCV Zoo](https://github.com/opencv/opencv_zoo) | MIT |
+| SFace recogniser `face_recognition_sface_2021dec.onnx` | [OpenCV Zoo](https://github.com/opencv/opencv_zoo) | Apache 2.0 |
+| SCRFD-10GF `det_10g.onnx` (InsightFace `buffalo_l`) | [InsightFace](https://github.com/deepinsight/insightface) | **Non-commercial research use only** |
+| SORT tracker | [Bewley et al. 2016](https://github.com/abewley/sort) | re-implemented from the paper |
+| ByteTrack two-stage association | [Zhang et al. 2022](https://github.com/ifzhang/ByteTrack) | idea only, re-implemented |
+| NumPy, SciPy, onnxruntime, reportlab | PyPI | BSD / MIT / Apache 2.0 |
+
+No code was copied from another student group or from a course solution. The InsightFace
+licence is the one to watch: it permits this coursework but not a shipped product.
 
 ## Git rules (from the project guide)
 - `main` = stable, integrated code only (protected in GitHub settings)

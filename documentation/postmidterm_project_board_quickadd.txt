@@ -1,0 +1,17 @@
+# Paste one line at a time into the board's '+ Add item' box.
+# Post-midterm advisory items, deadline 17 Nov 2026.
+
+## TO DO
+PM | SG-6 | Install CUDA toolkit + GPU inference path
+PM | SG-6 | Push the raw Jetson result files to the repo
+PM | SG-6 | Request MJPG in live_demo so the camera runs 30fps above 640x480
+PM | ALL | Record the sub-group demo video
+PM | ALL | Email the demo video to unawaz.msee25seecs@seecs.edu.pk
+PM | TEAM | Fill roster.csv - student ID + written consent
+PM | SG-3+SG-6 | Re-enrol 3-5 crops per student through the classroom camera
+PM | TEAM | Manual roll call for one recorded lecture
+
+## DONE
+PM | SG-6 | Jetson readings measured and written up
+PM | ALL | midterm/ submission folders created
+PM | TEAM | AI / open-source disclosure in README

@@ -62,30 +62,30 @@ confirmation; this avoids pooling unrelated simultaneous tracks but can lose rec
 
 ## Processing-time measurements
 
-Environment: 3.9.6 on macOS-27.0.1-arm64-arm-64bit.
+Environment: 3.9.6 on macOS-27.2.1-arm64-arm-64bit.
 Times measure only engine.update(), including first-use/cold calls; JSON parsing and camera modules are excluded.
 These are descriptive development-host measurements, not end-to-end FPS or a Jetson benchmark.
 
 | Split | Configuration | Mean update (us) | P95 update (us) | Observations |
 |---|---|---:|---:|---:|
-| development | count_n2 | 6.264 | 52.625 | 1308 |
-| development | count_n3 | 5.868 | 10.625 | 1308 |
-| development | count_n5_strict | 5.535 | 5.375 | 1308 |
-| development | persistence_1s | 5.724 | 5.208 | 1308 |
-| development | persistence_2s | 5.703 | 5.333 | 1308 |
-| development | persistence_3s_strict | 6.023 | 5.708 | 1308 |
-| development | vote_60 | 7.865 | 11.958 | 1308 |
-| development | vote_80 | 7.590 | 12.250 | 1308 |
-| development | vote_90_strict | 7.372 | 8.625 | 1308 |
-| holdout | count_n2 | 5.996 | 52.875 | 654 |
-| holdout | count_n3 | 5.932 | 7.458 | 654 |
-| holdout | count_n5_strict | 5.478 | 5.042 | 654 |
-| holdout | persistence_1s | 5.594 | 5.333 | 654 |
-| holdout | persistence_2s | 5.686 | 5.125 | 654 |
-| holdout | persistence_3s_strict | 6.012 | 5.708 | 654 |
-| holdout | vote_60 | 7.624 | 11.875 | 654 |
-| holdout | vote_80 | 7.448 | 10.375 | 654 |
-| holdout | vote_90_strict | 7.588 | 8.042 | 654 |
+| development | count_n2 | 6.185 | 52.750 | 1308 |
+| development | count_n3 | 5.868 | 7.292 | 1308 |
+| development | count_n5_strict | 5.463 | 4.875 | 1308 |
+| development | persistence_1s | 5.614 | 5.291 | 1308 |
+| development | persistence_2s | 5.611 | 5.084 | 1308 |
+| development | persistence_3s_strict | 5.930 | 5.458 | 1308 |
+| development | vote_60 | 7.718 | 9.333 | 1308 |
+| development | vote_80 | 7.654 | 9.417 | 1308 |
+| development | vote_90_strict | 7.130 | 8.167 | 1308 |
+| holdout | count_n2 | 6.314 | 52.875 | 654 |
+| holdout | count_n3 | 6.263 | 10.625 | 654 |
+| holdout | count_n5_strict | 6.330 | 10.708 | 654 |
+| holdout | persistence_1s | 6.108 | 5.625 | 654 |
+| holdout | persistence_2s | 6.174 | 7.167 | 654 |
+| holdout | persistence_3s_strict | 6.570 | 6.333 | 654 |
+| holdout | vote_60 | 7.468 | 8.250 | 654 |
+| holdout | vote_80 | 8.027 | 8.750 | 654 |
+| holdout | vote_90_strict | 7.019 | 7.916 | 654 |
 
 Timing varies with host load; attendance metrics and data/configuration hashes should reproduce exactly.
 
