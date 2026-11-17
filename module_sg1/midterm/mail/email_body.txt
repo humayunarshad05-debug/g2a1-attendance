@@ -21,7 +21,13 @@ Backup / alternative:        SCRFD-10GF with 2x2 tiled inference - same F1 (0.96
                              Jetson cannot process full-resolution frames.
 
 Code, the midterm README and the measured latency/FPS figures are in the team
-repository under module_sg1/midterm/.
+repository, which keeps the submission traceable as the advisory asks:
+
+  https://github.com/humayunarshad05-debug/g2a1-attendance/tree/main/module_sg1/midterm
+
+  README_mid_evaluation.md  the README presented in the evaluation
+  latency.md                latency / FPS, laptop and Jetson Orin Nano
+  code/                     run command (RUN.md, run.sh) and requirements.txt
 
 Regards,
 Abbas Rahman (453811)
