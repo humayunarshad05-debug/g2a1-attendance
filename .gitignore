@@ -47,7 +47,14 @@ module_sg3/week5_sface/data/private/
 # Deliberate exceptions to the video rules above. These three clips and the
 # end-to-end demo are the deliverables the course asks us to push; they show
 # the team's own members and our own hardware.
-!submission/end_to_end_demo.mp4
-!submission/subgroup_demo_videos/*.mp4
+# the complete end-to-end demo
+!deliverables/end_to_end_demo.mp4
+# the final sub-group demo videos, each in its own sub-group's midterm folder
+!module_sg1/midterm/*_FINAL.mp4
+!module_sg2/midterm/*_FINAL.mp4
+!module_sg3/midterm/*_FINAL.mp4
+!module_sg4/midterm/*_FINAL.mp4
+!module_sg5/midterm/*_FINAL.mp4
+!embedded_sg6/midterm/*_FINAL.mp4
 # The 140 MB source recording stays local - GitHub rejects files over 100 MB.
 Documents/

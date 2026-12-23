@@ -1,30 +1,19 @@
-# SG-5 - demo video
+# SG-5 - Attendance Decision - demo video
 
-## Demo video
+**The final demo video is committed in this folder as [`sg5_attendance_decision_demo_FINAL.mp4`](sg5_attendance_decision_demo_FINAL.mp4).**
 
-The video is **not committed**: it shows identifiable classmates, and everything under
-`*.mp4` is gitignored for that reason. Record it, keep it out of the repository, and
-attach it to the sub-group email (see `documentation/midterm_demo_emails.md`).
+The attendance decision running in a real room: the register on the right filling itself as students are confirmed present, each with the time they arrived, at 35.6 FPS.
 
-### Record it
+This recording is shared with SG-3 and SG-4, which run in the same pass.
 
-```bash
-cd module_sg5 && python3 -m sg5_attendance demo
-cd module_sg5 && python3 -m sg5_attendance evaluate
-# screen-record both, then results/week5/week5_report.md
-```
+| | |
+|---|---|
+| File | `module_sg5/midterm/sg5_attendance_decision_demo_FINAL.mp4` |
+| Length | 11 s |
+| Size | 4 MB (H.264, under GitHub's 100 MB limit) |
+| Version | Final / updated version for the `v1.0-final` submission |
+| Also attached to | the [`v1.0-final` release](https://github.com/humayunarshad05-debug/g2a1-attendance/releases/tag/v1.0-final) as `sg5_attendance_decision_demo_FINAL.mp4` |
 
-That writes an annotated MP4 showing the module working on our own data. Keep it under
-about 2 minutes; the evaluation asks for a short demo, not a full lecture.
-
-### What the video should show
-- `demo` on one session: a student confirmed Present on repeated evidence, and a brief false match that is correctly *not* confirmed
-- `evaluate`: nine rules over 120 labelled sessions and the selection rule
-- the session report: who was present, when they arrived, when they left
-- the honest part: all of this is synthetic until a roll call exists
-
-### Where the file is
-Put it next to this file as `demo_video.mp4` (gitignored), or if the team stores it on
-Drive, replace this file's last line with the link.
-
-**Current status:** not yet recorded. Owner: Omer / Mahad.
+The complete end-to-end demo for the whole project is at
+[`deliverables/end_to_end_demo.mp4`](../../deliverables/end_to_end_demo.mp4).
+Every deliverable is indexed in the [root README](../../README.md).

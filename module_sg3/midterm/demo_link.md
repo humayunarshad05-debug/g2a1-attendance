@@ -1,29 +1,19 @@
-# SG-3 - demo video
+# SG-3 - Face Recognition - demo video
 
-## Demo video
+**The final demo video is committed in this folder as [`sg3_recognition_demo_FINAL.mp4`](sg3_recognition_demo_FINAL.mp4).**
 
-The video is **not committed**: it shows identifiable classmates, and everything under
-`*.mp4` is gitignored for that reason. Record it, keep it out of the repository, and
-attach it to the sub-group email (see `documentation/midterm_demo_emails.md`).
+Recognition running in a real room: several enrolled students identified by name against the gallery, at 2.2 ms per face, with anyone below the match threshold left as unknown rather than guessed.
 
-### Record it
+This recording is shared with SG-4 and SG-5: recognition, tracking and the attendance decision run in the same pass, and the decision only exists because the other two produced it.
 
-```bash
-cd module_sg3/week5_sface && python3 scripts/experiment_open_set.py
-# screen-record that run and results/open_set/result.json
-```
+| | |
+|---|---|
+| File | `module_sg3/midterm/sg3_recognition_demo_FINAL.mp4` |
+| Length | 11 s |
+| Size | 4 MB (H.264, under GitHub's 100 MB limit) |
+| Version | Final / updated version for the `v1.0-final` submission |
+| Also attached to | the [`v1.0-final` release](https://github.com/humayunarshad05-debug/g2a1-attendance/releases/tag/v1.0-final) as `sg3_recognition_demo_FINAL.mp4` |
 
-That writes an annotated MP4 showing the module working on our own data. Keep it under
-about 2 minutes; the evaluation asks for a short demo, not a full lecture.
-
-### What the video should show
-- the unit tests passing
-- a gallery being built from our own photos, and the separation report it prints
-- the open-set experiment: enrolled students against held-out strangers, and why the threshold has to sit where the false-accept rate is zero
-- the domain-gap measurement: portraits score like wrong matches, camera crops do not
-
-### Where the file is
-Put it next to this file as `demo_video.mp4` (gitignored), or if the team stores it on
-Drive, replace this file's last line with the link.
-
-**Current status:** not yet recorded. Owner: Mudassar / Taha.
+The complete end-to-end demo for the whole project is at
+[`deliverables/end_to_end_demo.mp4`](../../deliverables/end_to_end_demo.mp4).
+Every deliverable is indexed in the [root README](../../README.md).

@@ -1,28 +1,19 @@
-# SG-2 - demo video
+# SG-2 - Quality Check and Alignment - demo video
 
-## Demo video
+**The final demo video is committed in this folder as [`sg2_quality_alignment_demo_FINAL.mp4`](sg2_quality_alignment_demo_FINAL.mp4).**
 
-The video is **not committed**: it shows identifiable classmates, and everything under
-`*.mp4` is gitignored for that reason. Record it, keep it out of the repository, and
-attach it to the sub-group email (see `documentation/midterm_demo_emails.md`).
+The quality gate and 5-point alignment running live: a detected face checked for size, blur and pose, aligned, and accepted into recognition, at 2.0 ms per face.
 
-### Record it
+This recording is shared with SG-1, because detection and alignment run in the same pass over the same frames.
 
-```bash
-python3 module_sg2/demo.py --image <a photo> --rotate 30
-# screen-record that window, then evaluation/sg2_cr29_thresholds.md
-```
+| | |
+|---|---|
+| File | `module_sg2/midterm/sg2_quality_alignment_demo_FINAL.mp4` |
+| Length | 18 s |
+| Size | 20 MB (H.264, under GitHub's 100 MB limit) |
+| Version | Final / updated version for the `v1.0-final` submission |
+| Also attached to | the [`v1.0-final` release](https://github.com/humayunarshad05-debug/g2a1-attendance/releases/tag/v1.0-final) as `sg2_quality_alignment_demo_FINAL.mp4` |
 
-That writes an annotated MP4 showing the module working on our own data. Keep it under
-about 2 minutes; the evaluation asks for a short demo, not a full lecture.
-
-### What the video should show
-- a tilted face going in and an upright 112x112 crop coming out
-- the gate test: every output key, correct shape when accepted, reasons when rejected, no crash on a broken box
-- the threshold table on real classroom faces, and the finding that yaw rather than face size is the binding constraint
-
-### Where the file is
-Put it next to this file as `demo_video.mp4` (gitignored), or if the team stores it on
-Drive, replace this file's last line with the link.
-
-**Current status:** not yet recorded. Owner: Ibraheem / Haleema.
+The complete end-to-end demo for the whole project is at
+[`deliverables/end_to_end_demo.mp4`](../../deliverables/end_to_end_demo.mp4).
+Every deliverable is indexed in the [root README](../../README.md).

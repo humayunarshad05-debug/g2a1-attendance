@@ -2,12 +2,32 @@
 CS-477 Computer Vision · SEECS CV Face-Off 2026 · Target: NVIDIA Jetson Orin Nano 8GB
 **Team Lead:** Hamayun Arshad
 
-> ### 📂 Marking this project? Start here → [`submission/`](submission)
-> Every final deliverable in one folder: the System Engineering Document, the
-> Face-Off presentation, the sub-group demo videos, the end-to-end demo, and
-> links to the source code for each sub-group.
-> **[`submission/README.md`](submission/README.md)** maps all seven checklist
-> items to their exact location. Tagged `v1.0-final`.
+## 📂 Final submission (`v1.0-final`) — every deliverable and its exact path
+
+**Documents** — in [`deliverables/`](deliverables)
+
+| Deliverable | Exact path in this repository | Release asset name |
+|---|---|---|
+| System Engineering Document | [`deliverables/System_Engineering_Document.docx`](deliverables/System_Engineering_Document.docx) | `System_Engineering_Document.docx` |
+| Face-Off Presentation | [`deliverables/FaceOff_Presentation.pptx`](deliverables/FaceOff_Presentation.pptx) | `FaceOff_Presentation.pptx` |
+
+**Videos** — the complete demo in [`deliverables/`](deliverables), each sub-group's demo in its own `midterm/` folder. Every file is a committed `.mp4` well under GitHub's 100 MB limit.
+
+| Video | Exact path in this repository | Size | Release asset name |
+|---|---|---|---|
+| Complete end-to-end demo | [`deliverables/end_to_end_demo.mp4`](deliverables/end_to_end_demo.mp4) | 2 MB | `end_to_end_demo.mp4` |
+| SG-1 detection | [`module_sg1/midterm/sg1_detection_demo_FINAL.mp4`](module_sg1/midterm/sg1_detection_demo_FINAL.mp4) | 20 MB | `sg1_detection_demo_FINAL.mp4` |
+| SG-2 quality & alignment | [`module_sg2/midterm/sg2_quality_alignment_demo_FINAL.mp4`](module_sg2/midterm/sg2_quality_alignment_demo_FINAL.mp4) | 20 MB | `sg2_quality_alignment_demo_FINAL.mp4` |
+| SG-3 recognition | [`module_sg3/midterm/sg3_recognition_demo_FINAL.mp4`](module_sg3/midterm/sg3_recognition_demo_FINAL.mp4) | 4 MB | `sg3_recognition_demo_FINAL.mp4` |
+| SG-4 tracking | [`module_sg4/midterm/sg4_tracking_demo_FINAL.mp4`](module_sg4/midterm/sg4_tracking_demo_FINAL.mp4) | 4 MB | `sg4_tracking_demo_FINAL.mp4` |
+| SG-5 attendance decision | [`module_sg5/midterm/sg5_attendance_decision_demo_FINAL.mp4`](module_sg5/midterm/sg5_attendance_decision_demo_FINAL.mp4) | 4 MB | `sg5_attendance_decision_demo_FINAL.mp4` |
+| SG-6 Jetson deployment | [`embedded_sg6/midterm/sg6_jetson_deployment_demo_FINAL.mp4`](embedded_sg6/midterm/sg6_jetson_deployment_demo_FINAL.mp4) | 1.3 MB | `sg6_jetson_deployment_demo_FINAL.mp4` |
+
+**Source code** — sub-group-wise in [`module_sg1`](module_sg1) … [`module_sg5`](module_sg5) and [`embedded_sg6`](embedded_sg6); the complete integrated pipeline in [`integration/`](integration).
+
+**Release** — [`v1.0-final`](https://github.com/humayunarshad05-debug/g2a1-attendance/releases/tag/v1.0-final), with every file above attached as a downloadable asset.
+
+Full index with a description of each item: **[`deliverables/README.md`](deliverables/README.md)**
 
 ```
 Camera → SG-1 Detect → SG-2 Quality/Align → SG-3 Recognize → SG-4 Track → SG-5 Decide → attendance.json

@@ -1,29 +1,19 @@
-# SG-4 - demo video
+# SG-4 - Tracking - demo video
 
-## Demo video
+**The final demo video is committed in this folder as [`sg4_tracking_demo_FINAL.mp4`](sg4_tracking_demo_FINAL.mp4).**
 
-The video is **not committed**: it shows identifiable classmates, and everything under
-`*.mp4` is gitignored for that reason. Record it, keep it out of the repository, and
-attach it to the sub-group email (see `documentation/midterm_demo_emails.md`).
+Tracking running in a real room: each person held under one identity across frames as they move, at 0.2 ms per frame, so a student is counted once rather than once per frame.
 
-### Record it
+This recording is shared with SG-3 and SG-5, which run in the same pass.
 
-```bash
-python3 module_sg4/eval_sg4.py --video integration/myclassdata.mp4 \
-    --start 1200 --frames 60 --stride 5
-# screen-record that run and evaluation/sg4_cr29_lab6.md
-```
+| | |
+|---|---|
+| File | `module_sg4/midterm/sg4_tracking_demo_FINAL.mp4` |
+| Length | 11 s |
+| Size | 4 MB (H.264, under GitHub's 100 MB limit) |
+| Version | Final / updated version for the `v1.0-final` submission |
+| Also attached to | the [`v1.0-final` release](https://github.com/humayunarshad05-debug/g2a1-attendance/releases/tag/v1.0-final) as `sg4_tracking_demo_FINAL.mp4` |
 
-That writes an annotated MP4 showing the module working on our own data. Keep it under
-about 2 minutes; the evaluation asks for a short demo, not a full lecture.
-
-### What the video should show
-- the gate test: five people tracked, zero ID switches
-- the six-tracker comparison on real detections, and the seat-cluster reference
-- the negative result: why SORT loses on seated students
-
-### Where the file is
-Put it next to this file as `demo_video.mp4` (gitignored), or if the team stores it on
-Drive, replace this file's last line with the link.
-
-**Current status:** not yet recorded. Owner: Shehryar / Hussain.
+The complete end-to-end demo for the whole project is at
+[`deliverables/end_to_end_demo.mp4`](../../deliverables/end_to_end_demo.mp4).
+Every deliverable is indexed in the [root README](../../README.md).
