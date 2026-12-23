@@ -1,0 +1,66 @@
+Dear Ma'am,
+
+Please find attached the midterm demonstration video for our sub-group, together
+with our latency report.
+
+Group number:     G2-A1 (Group 2, Project A1 - Automatic Class Attendance Monitoring)
+Sub-group:        SG-5 - Attendance Decision & Validation
+Members:          Muhammad Omer Mukhtar (479787)
+                  Mahad Ahmed (455101)
+
+The video shows our attendance decision module turning a stream of identity
+observations into one attendance record per student, with arrival and departure
+times, and the nine candidate rules compared over 120 labelled sessions.
+
+Selected primary algorithm:  vote_60 - a 60% majority vote over a 5-second
+                             evidence window, requiring at least 3 observations
+                             above confidence 0.70 and a mean confidence of 0.75.
+                             4 false attendances against the baseline's 8, at
+                             95.0% accuracy, mean confirmation delay 2.33 s,
+                             28/28 unit tests passing.
+Backup / alternative:        count_n2 - present after 2 confident observations.
+                             Higher headline accuracy (96.67%) and six times
+                             faster to confirm (0.39 s), but it doubles false
+                             attendances, so it is the fallback only if a missed
+                             student is judged the costlier error.
+
+The rule was chosen by a criterion written down before the results were seen -
+minimise (5 x false attendance + missed attendance) - because a false Present is
+the error that defeats the system.
+
+Latency, from the attached Lab 11 report (measured on our Jetson Orin Nano 8GB,
+MAXN_SUPER, Tables IX and X):
+
+  SG-1 detect            92.70 ms/frame
+  SG-2 quality & align   57.40 ms/frame
+  SG-3 recognise         54.50 ms/frame
+  SG-4 track              2.40 ms/frame
+  SG-5 decide (ours)      0.26 ms/frame      0.13% of the pipeline
+  ------------------------------------------
+  Full pipeline            207 ms/frame at 2560x1440 on the GPU path
+                           (651 ms on the CPU path, before TensorRT)
+
+  End-to-end: 28.4 FPS at 1920x1080 and 30.1 FPS at 1280x720 live, and
+  20.5 FPS on the 2560x1440 classroom recording.
+
+SG-5 is the cheapest stage in the system and will never be a throughput concern;
+its risk is correctness, not speed. We also state honestly that the 120 sessions
+are labelled synthetic data - no lecture yet has a manual roll call to validate
+an end-to-end attendance figure against. All of our accuracy results were re-run
+on the Jetson and reproduced exactly; only the timings changed.
+
+Code, the midterm README and the same latency figures are in the team repository:
+
+  https://github.com/humayunarshad05-debug/g2a1-attendance/tree/main/module_sg5/midterm
+
+  README_mid_evaluation.md  the README presented in the evaluation
+  latency.md                latency / FPS, laptop and Jetson Orin Nano
+  code/                     run command (RUN.md, run.sh) and requirements.txt
+
+The repository is private for now; our group leader has sent you an invitation
+by mail.
+
+Regards,
+Muhammad Omer Mukhtar (479787)
+Mahad Ahmed (455101)
+SG-5, Group G2-A1
