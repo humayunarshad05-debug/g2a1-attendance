@@ -40,13 +40,31 @@ attached to every slide; the spoken script is in
 
 ## 3 · Sub-group demo videos
 
-Three recordings covering all six sub-groups.
+One video per sub-group.
 
-| File | Covers | Length | What it shows |
+| Sub-group | Stage | Video | Length |
 |---|---|---|---|
-| [`sg1_sg2.mp4`](subgroup_demo_videos/sg1_sg2.mp4) | SG-1, SG-2 | 18 s | Detection and quality/alignment running live on a webcam — a face found, aligned, accepted and marked present, with the per-stage timings on screen |
-| [`sg3_sg4_sg5.mp4`](subgroup_demo_videos/sg3_sg4_sg5.mp4) | SG-3, SG-4, SG-5 | 11 s | Recognition, tracking and the attendance decision in a real room: several people identified by name, tracked across frames, and written into the register with arrival times |
-| [`sg6.mp4`](subgroup_demo_videos/sg6.mp4) | SG-6 | 6 s | The Jetson Orin Nano and camera as physically deployed |
+| SG-1 | Face detection | [`sg1_detection.mp4`](subgroup_demo_videos/sg1_detection.mp4) | 18 s |
+| SG-2 | Quality check and alignment | [`sg2_quality_alignment.mp4`](subgroup_demo_videos/sg2_quality_alignment.mp4) | 18 s |
+| SG-3 | Recognition | [`sg3_recognition.mp4`](subgroup_demo_videos/sg3_recognition.mp4) | 11 s |
+| SG-4 | Tracking across frames | [`sg4_tracking.mp4`](subgroup_demo_videos/sg4_tracking.mp4) | 11 s |
+| SG-5 | Attendance decision | [`sg5_attendance_decision.mp4`](subgroup_demo_videos/sg5_attendance_decision.mp4) | 11 s |
+| SG-6 | Jetson deployment | [`sg6_jetson_deployment.mp4`](subgroup_demo_videos/sg6_jetson_deployment.mp4) | 6 s |
+
+**What each one shows.** SG-1 and SG-2 share a recording, and SG-3, SG-4 and
+SG-5 share another, because those stages run in the same pass over the same
+frames — a face cannot be shown being aligned without first being detected, and
+the attendance decision only exists because recognition and tracking produced
+it. Each file is provided under its own sub-group's name so every stage has its
+own deliverable.
+
+- **SG-1 / SG-2** — the pipeline running live on a webcam: a face found, its
+  quality checked, aligned, accepted, and marked present, with the per-stage
+  timings printed on screen (SG-1 detect 22.5 ms, SG-2 align 2.0 ms).
+- **SG-3 / SG-4 / SG-5** — a real room: several people identified by name,
+  tracked across frames as they move, and written into the register with the
+  time each one arrived, at 35.6 FPS.
+- **SG-6** — the NVIDIA Jetson Orin Nano and camera as physically deployed.
 
 ## 4 · Complete end-to-end demo
 
