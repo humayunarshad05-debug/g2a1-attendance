@@ -71,8 +71,8 @@ and **no GPU path on the Jetson** (every reading is CPU-only).
 
 ## AI-generated and open-source code (required disclosure)
 
-**AI assistance.** A substantial part of this module - code, experiments and all of the
-written documentation - was produced with **Claude (Anthropic), used through Claude
+**AI assistance.** A part of this module - code, experiments and the
+written documentation - was produced with the help of **Claude (Anthropic), used through Claude
 Code**. The work was directed by the sub-group: we supplied the problem, the data, the
 constraints and the decisions about what to measure, and we reviewed and ran everything
 that is committed here. The experiments and their numbers are real runs on our own data,

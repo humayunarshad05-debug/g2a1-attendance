@@ -2,9 +2,6 @@
 
 **Classroom Face Detection** &middot; G2-A1 &middot; submitted 2026-11-17
 
-Share this file with the other sub-groups: the per-stage numbers below are what the team
-uses to decide where optimisation effort goes.
-
 ## Measurements
 
 | What is timed | Laptop (dev host) | Jetson Orin Nano | FPS |
