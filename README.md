@@ -2,6 +2,13 @@
 CS-477 Computer Vision · SEECS CV Face-Off 2026 · Target: NVIDIA Jetson Orin Nano 8GB
 **Team Lead:** Muhammad Ibraheem
 
+> ### 📂 Marking this project? Start here → [`submission/`](submission)
+> Every final deliverable in one folder: the System Engineering Document, the
+> Face-Off presentation, the sub-group demo videos, the end-to-end demo, and
+> links to the source code for each sub-group.
+> **[`submission/README.md`](submission/README.md)** maps all seven checklist
+> items to their exact location. Tagged `v1.0-final`.
+
 ```
 Camera → SG-1 Detect → SG-2 Quality/Align → SG-3 Recognize → SG-4 Track → SG-5 Decide → attendance.json
                          all integrated and running on the Jetson by SG-6

@@ -42,3 +42,12 @@ module_sg3/week5_sface/data/private/
 */midterm/mail/*.jpeg
 */midterm/mail/*.png
 */midterm/mail/*.mov
+
+# --- final submission (v1.0-final) ---------------------------------------
+# Deliberate exceptions to the video rules above. These three clips and the
+# end-to-end demo are the deliverables the course asks us to push; they show
+# the team's own members and our own hardware.
+!submission/end_to_end_demo.mp4
+!submission/subgroup_demo_videos/*.mp4
+# The 140 MB source recording stays local - GitHub rejects files over 100 MB.
+Documents/
