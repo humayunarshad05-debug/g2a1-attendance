@@ -20,7 +20,7 @@ class Embedder:
         if config['backend'] == 'sface':
             import cv2
             self.model = cv2.FaceRecognizerSF.create(str(path), '')
-        elif config['backend'] == 'buffalo_s':
+        elif config['backend'] in ('buffalo_s', 'buffalo_l'):
             import onnxruntime as ort
             providers = config.get('providers', ['CPUExecutionProvider'])
             missing = set(providers) - set(ort.get_available_providers())
@@ -29,7 +29,7 @@ class Embedder:
             self.model = ort.InferenceSession(str(path), providers=providers)
             self.input = self.model.get_inputs()[0]
             if self.input.shape[1:] != [3,112,112]:
-                raise ValueError('Expected buffalo_s recognition model with NCHW 112 input')
+                raise ValueError('Expected an ArcFace recognition model with NCHW 112 input')
         else:
             raise ValueError('Unknown backend')
 
@@ -39,7 +39,7 @@ class Embedder:
             feature = self.model.feature(image).reshape(-1)
         else:
             import numpy as np
-            # buffalo_s w600k_mbf.onnx: BGR -> RGB, float32, [-1,1], NCHW.
+            # ArcFace (w600k_mbf / w600k_r50): BGR -> RGB, float32, [-1,1], NCHW.
             tensor = ((image[:,:,::-1].astype(np.float32)-127.5)/127.5).transpose(2,0,1)[None]
             feature = self.model.run(None, {self.input.name: np.ascontiguousarray(tensor)})[0].reshape(-1)
         return unit(feature)
