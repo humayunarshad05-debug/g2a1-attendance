@@ -1,5 +1,5 @@
 # G2-A1 Team Meeting: before Lab 3 (30-45 min)
-**Lead:** Muhammad Ibraheem   **Attendees:** all 12 (record who came)
+**Lead:** Hamayun Arshad   **Attendees:** all 12 (record who came)
 
 1. **(5 min) Everyone ran the repo?** Each pair runs `python run_all_gate_tests.py`. Anyone who couldn't: fix it together now.
 2. **(15 min) Freeze the interfaces:** walk through `interfaces/INTERFACES.md` section by section. Each pair confirms "yes, we can produce/consume this." Key decisions to confirm:

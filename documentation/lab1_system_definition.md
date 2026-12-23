@@ -23,8 +23,8 @@ flowchart LR
 ## Roles
 | SG | Module | Members | Main risk |
 |---|---|---|---|
-| SG-1 | Face Detection | Abbas Rahman, Hamayun Arshad | small back-row faces missed |
-| SG-2 | Quality & Alignment | Muhammad Ibraheem (**Team Lead**), Haleema Kausar | rejecting too many / too few faces |
+| SG-1 | Face Detection | Abbas Rahman, Hamayun Arshad (**Team Lead**) | small back-row faces missed |
+| SG-2 | Quality & Alignment | Muhammad Ibraheem, Haleema Kausar | rejecting too many / too few faces |
 | SG-3 | Recognition | Mudassar Shakeel, Taha Mahmood | strangers accepted as students |
 | SG-4 | Tracking | Shehryar Khan, Muhammad Hussain | ID switches; **pair did not answer survey** |
 | SG-5 | Attendance Decision | Muhammad Omer Mukhtar, Mahad Ahmed | false Present |

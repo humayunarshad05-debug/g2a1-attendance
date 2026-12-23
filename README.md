@@ -1,6 +1,6 @@
 # G2-A1 Automatic Class Attendance Monitoring
 CS-477 Computer Vision · SEECS CV Face-Off 2026 · Target: NVIDIA Jetson Orin Nano 8GB
-**Team Lead:** Muhammad Ibraheem
+**Team Lead:** Hamayun Arshad
 
 > ### 📂 Marking this project? Start here → [`submission/`](submission)
 > Every final deliverable in one folder: the System Engineering Document, the

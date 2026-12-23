@@ -1,6 +1,6 @@
 # G2-A1 — Week 8 Midterm (Stage 1) Team Pack
 **Automatic Class Attendance Monitoring** · CS-477 · SEECS CV Face-Off 2026
-**Team lead:** Muhammad Ibraheem · **Target:** NVIDIA Jetson Orin Nano 8GB
+**Team lead:** Hamayun Arshad · **Target:** NVIDIA Jetson Orin Nano 8GB
 **Stage 1: 30 marks** — A working demonstrations (15) · B GitHub & project management (10) · C Jetson & camera readiness (5)
 
 > **Superseded on 27 Oct 2026.** This document records the state at the Week 8
