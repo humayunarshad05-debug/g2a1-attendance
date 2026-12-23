@@ -16,7 +16,8 @@ CS-477 Computer Vision · SEECS CV Face-Off 2026 · Target: NVIDIA Jetson Orin N
 | Video | Exact path in this repository | Size | Release asset name |
 |---|---|---|---|
 | Complete end-to-end demo | [`deliverables/end_to_end_demo.mp4`](deliverables/end_to_end_demo.mp4) | 2 MB | `end_to_end_demo.mp4` |
-| SG-1 detection | [`module_sg1/midterm/sg1_detection_demo_FINAL.mp4`](module_sg1/midterm/sg1_detection_demo_FINAL.mp4) | 20 MB | `sg1_detection_demo_FINAL.mp4` |
+| SG-1 detection — classroom | [`module_sg1/midterm/sg1_detection_demo_classroom_FINAL.mp4`](module_sg1/midterm/sg1_detection_demo_classroom_FINAL.mp4) | 11 MB | `sg1_detection_demo_classroom_FINAL.mp4` |
+| SG-1 detection — live | [`module_sg1/midterm/sg1_detection_demo_FINAL.mp4`](module_sg1/midterm/sg1_detection_demo_FINAL.mp4) | 20 MB | `sg1_detection_demo_FINAL.mp4` |
 | SG-2 quality & alignment | [`module_sg2/midterm/sg2_quality_alignment_demo_FINAL.mp4`](module_sg2/midterm/sg2_quality_alignment_demo_FINAL.mp4) | 20 MB | `sg2_quality_alignment_demo_FINAL.mp4` |
 | SG-3 recognition | [`module_sg3/midterm/sg3_recognition_demo_FINAL.mp4`](module_sg3/midterm/sg3_recognition_demo_FINAL.mp4) | 4 MB | `sg3_recognition_demo_FINAL.mp4` |
 | SG-4 tracking | [`module_sg4/midterm/sg4_tracking_demo_FINAL.mp4`](module_sg4/midterm/sg4_tracking_demo_FINAL.mp4) | 4 MB | `sg4_tracking_demo_FINAL.mp4` |

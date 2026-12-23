@@ -48,7 +48,8 @@ folder, as the submission instructions ask.
 
 | Sub-group | Stage | Committed video file | Length | Size |
 |---|---|---|---|---|
-| SG-1 | Face detection | [`module_sg1/midterm/sg1_detection_demo_FINAL.mp4`](../module_sg1/midterm/sg1_detection_demo_FINAL.mp4) | 18 s | 20 MB |
+| SG-1 | Face detection — classroom | [`module_sg1/midterm/sg1_detection_demo_classroom_FINAL.mp4`](../module_sg1/midterm/sg1_detection_demo_classroom_FINAL.mp4) | 10 s | 11 MB |
+| SG-1 | Face detection — live | [`module_sg1/midterm/sg1_detection_demo_FINAL.mp4`](../module_sg1/midterm/sg1_detection_demo_FINAL.mp4) | 18 s | 20 MB |
 | SG-2 | Quality check and alignment | [`module_sg2/midterm/sg2_quality_alignment_demo_FINAL.mp4`](../module_sg2/midterm/sg2_quality_alignment_demo_FINAL.mp4) | 18 s | 20 MB |
 | SG-3 | Recognition | [`module_sg3/midterm/sg3_recognition_demo_FINAL.mp4`](../module_sg3/midterm/sg3_recognition_demo_FINAL.mp4) | 11 s | 4 MB |
 | SG-4 | Tracking across frames | [`module_sg4/midterm/sg4_tracking_demo_FINAL.mp4`](../module_sg4/midterm/sg4_tracking_demo_FINAL.mp4) | 11 s | 4 MB |

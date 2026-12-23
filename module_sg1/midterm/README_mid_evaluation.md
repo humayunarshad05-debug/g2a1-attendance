@@ -7,7 +7,7 @@
 **Target platform:** NVIDIA Jetson Orin Nano 8GB &middot; **Submitted:** 2026-11-17
 
 
-**Final demo video (updated version):** [`sg1_detection_demo_FINAL.mp4`](sg1_detection_demo_FINAL.mp4) — committed in this folder, and attached to the [`v1.0-final` release](https://github.com/humayunarshad05-debug/g2a1-attendance/releases/tag/v1.0-final) under the same name. See [`demo_link.md`](demo_link.md) for what it shows.
+**Final demo videos (updated versions):** [`sg1_detection_demo_classroom_FINAL.mp4`](sg1_detection_demo_classroom_FINAL.mp4) (detection on a full lecture room) and [`sg1_detection_demo_FINAL.mp4`](sg1_detection_demo_FINAL.mp4) (live on a webcam) — both committed in this folder, and attached to the [`v1.0-final` release](https://github.com/humayunarshad05-debug/g2a1-attendance/releases/tag/v1.0-final) under the same name. See [`demo_link.md`](demo_link.md) for what it shows.
 
 ---
 
