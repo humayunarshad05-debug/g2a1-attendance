@@ -53,16 +53,17 @@ folder, as the submission instructions ask.
 | SG-2 | Quality check and alignment | [`module_sg2/midterm/sg2_quality_alignment_demo_FINAL.mp4`](../module_sg2/midterm/sg2_quality_alignment_demo_FINAL.mp4) | 18 s | 20 MB |
 | SG-3 | Recognition | [`module_sg3/midterm/sg3_recognition_demo_FINAL.mp4`](../module_sg3/midterm/sg3_recognition_demo_FINAL.mp4) | 11 s | 4 MB |
 | SG-4 | Tracking across frames | [`module_sg4/midterm/sg4_tracking_demo_FINAL.mp4`](../module_sg4/midterm/sg4_tracking_demo_FINAL.mp4) | 11 s | 4 MB |
-| SG-5 | Attendance decision | [`module_sg5/midterm/sg5_attendance_decision_demo_FINAL.mp4`](../module_sg5/midterm/sg5_attendance_decision_demo_FINAL.mp4) | 11 s | 4 MB |
+| SG-5 | Attendance decision | [`module_sg5/midterm/sg5_attendance_decision_demo_FINAL.mp4`](../module_sg5/midterm/sg5_attendance_decision_demo_FINAL.mp4) | 17 s | 3 MB |
 | SG-6 | Jetson deployment | [`embedded_sg6/midterm/sg6_jetson_deployment_demo_FINAL.mp4`](../embedded_sg6/midterm/sg6_jetson_deployment_demo_FINAL.mp4) | 6 s | 1.3 MB |
 
 Each `midterm/demo_link.md` describes what its own video shows.
 
-**Why some footage is shared.** SG-1 and SG-2 share a recording, and SG-3, SG-4
-and SG-5 share another, because those stages run in the same pass over the same
+**Why some footage is shared.** SG-1 and SG-2 share a recording, and SG-3 and
+SG-4 share another, because those stages run in the same pass over the same
 frames — a face cannot be shown being aligned without first being detected, and
-the attendance decision only exists because recognition and tracking produced
-it. Each sub-group still has its own video file in its own folder.
+tracking is what carries a recognised face from frame to frame. SG-5's video is
+its own recording, made on the Jetson. Each sub-group has its own video file in
+its own folder.
 
 ## 4 · Complete end-to-end demo
 

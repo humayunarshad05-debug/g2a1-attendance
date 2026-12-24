@@ -4,7 +4,7 @@
 
 Tracking running in a real room: each person held under one identity across frames as they move, at 0.2 ms per frame, so a student is counted once rather than once per frame.
 
-This recording is shared with SG-3 and SG-5, which run in the same pass.
+This recording is shared with SG-3, which runs in the same pass. SG-5 has its own separate recording made on the Jetson.
 
 | | |
 |---|---|

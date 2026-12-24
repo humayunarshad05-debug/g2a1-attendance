@@ -21,7 +21,7 @@ CS-477 Computer Vision · SEECS CV Face-Off 2026 · Target: NVIDIA Jetson Orin N
 | SG-2 quality & alignment | [`module_sg2/midterm/sg2_quality_alignment_demo_FINAL.mp4`](module_sg2/midterm/sg2_quality_alignment_demo_FINAL.mp4) | 20 MB | `sg2_quality_alignment_demo_FINAL.mp4` |
 | SG-3 recognition | [`module_sg3/midterm/sg3_recognition_demo_FINAL.mp4`](module_sg3/midterm/sg3_recognition_demo_FINAL.mp4) | 4 MB | `sg3_recognition_demo_FINAL.mp4` |
 | SG-4 tracking | [`module_sg4/midterm/sg4_tracking_demo_FINAL.mp4`](module_sg4/midterm/sg4_tracking_demo_FINAL.mp4) | 4 MB | `sg4_tracking_demo_FINAL.mp4` |
-| SG-5 attendance decision | [`module_sg5/midterm/sg5_attendance_decision_demo_FINAL.mp4`](module_sg5/midterm/sg5_attendance_decision_demo_FINAL.mp4) | 4 MB | `sg5_attendance_decision_demo_FINAL.mp4` |
+| SG-5 attendance decision | [`module_sg5/midterm/sg5_attendance_decision_demo_FINAL.mp4`](module_sg5/midterm/sg5_attendance_decision_demo_FINAL.mp4) | 3 MB | `sg5_attendance_decision_demo_FINAL.mp4` |
 | SG-6 Jetson deployment | [`embedded_sg6/midterm/sg6_jetson_deployment_demo_FINAL.mp4`](embedded_sg6/midterm/sg6_jetson_deployment_demo_FINAL.mp4) | 1.3 MB | `sg6_jetson_deployment_demo_FINAL.mp4` |
 
 **Source code** — sub-group-wise in [`module_sg1`](module_sg1) … [`module_sg5`](module_sg5) and [`embedded_sg6`](embedded_sg6); the complete integrated pipeline in [`integration/`](integration).

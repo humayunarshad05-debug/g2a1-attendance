@@ -4,7 +4,7 @@
 
 Recognition running in a real room: several enrolled students identified by name against the gallery, at 2.2 ms per face, with anyone below the match threshold left as unknown rather than guessed.
 
-This recording is shared with SG-4 and SG-5: recognition, tracking and the attendance decision run in the same pass, and the decision only exists because the other two produced it.
+This recording is shared with SG-4: recognition and tracking run in the same pass over the same frames. SG-5 has its own separate recording made on the Jetson.
 
 | | |
 |---|---|
